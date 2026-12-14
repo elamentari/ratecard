@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commission rate card</title>
-<meta name="claude:search" content="A commission rate card for custom Earth Science Reels and YouTube videos: three packages with prices, an academic package for lecturers and professors, add-ons, the ordering process, example topics and terms. It has an order form for clients. Buttons link to the Instagram account to see finished videos. It switches between Indonesian with rupiah prices and English with dollar prices. A charcoal header shows a phone with a labelled geological cross-section of a dike and a sill. Also called a price list or pricing page.">
+<meta name="claude:search" content="A commission rate card for custom Earth Science Reels and YouTube videos: three packages with prices, an academic package for lecturers and professors, add-ons, the ordering process, example topics and terms. Buttons link to the Instagram account to see finished videos. It switches between Indonesian with rupiah prices and English with dollar prices. A charcoal header shows a phone with a labelled geological cross-section of a dike and a sill. Also called a price list or pricing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -78,16 +78,6 @@ footer a{color:var(--amb);font-weight:600}
 footer .note{color:#b9afa8}
 @media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{width:min(240px,70%)}}
 .cta{border:0;cursor:pointer;font-family:inherit;font-size:16px}
-input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-textarea{min-height:88px;resize:vertical}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
-input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:#353031}
-.ofm{display:grid;gap:14px}
-.ofm label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-#o_msg{margin:0;font-weight:600}
-#o_msg.ok{color:light-dark(#2d6a3e,#8fd3a2)}#o_msg.err{color:light-dark(#b3261e,#ff9b8f)}
 .frow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;border-top:1px solid #ffffff1f;padding-top:8px}
 </style>
 </head>
@@ -111,7 +101,7 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:#353031
      <div><b>3–10</b><span data-k="f2">hari kerja</span></div>
      <div><b>2×</b><span data-k="f3">revisi (Standard)</span></div>
     </div>
-    <a class="cta" href="#pesan" data-k="cta">Pesan sekarang</a><a class="cta cta2" href="https://instagram.com/elamentari" data-k="see">Lihat hasil karya</a>
+    <a class="cta" href="https://ig.me/m/elamentari" data-k="cta">Pesan via DM Instagram</a><a class="cta cta2" href="https://instagram.com/elamentari" data-k="see">Lihat hasil karya</a>
    </div>
    <svg class="phone" viewBox="0 0 300 560" role="img" aria-label="Contoh Reel: penampang dike dan sill dengan label">
     <defs>
@@ -172,7 +162,7 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:#353031
    <div class="price" id="acap"></div>
    <p data-k="pk2d" style="color:#cfc6bd;font-size:15px">Video 1–3 menit, siap tayang di layar kelas maupun ponsel mahasiswa.</p>
    <div id="acar"></div>
-   <a class="cta" style="margin-top:6px;justify-content:center" href="#pesan" data-k="acta">Mulai dari materi Anda</a>
+   <a class="cta" style="margin-top:6px;justify-content:center" href="https://ig.me/m/elamentari" data-k="acta">Mulai dari materi Anda</a>
   </div>
  </div>
 </section>
@@ -212,30 +202,6 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:#353031
  </div>
 </section>
 
-<section class="band" id="pesan">
- <div class="in two">
-  <div>
-   <h2 data-k="h2o">Pesan sekarang</h2>
-   <p style="font-size:18px;color:var(--mute);margin-bottom:16px" data-k="olead">Isi formulir singkat ini. Saya akan menghubungi lewat kontak yang ditulis untuk membahas brief, harga final, dan jadwal.</p>
-   <p class="meta" data-k="opriv">Data hanya dipakai untuk memproses pesanan, tidak dibagikan ke pihak lain.</p>
-  </div>
-  <form id="oform" class="ofm" novalidate>
-   <label><span data-k="o_name">Nama</span><input id="o_name" maxlength="100" autocomplete="name"></label>
-   <label><span data-k="o_org">Instansi / akun</span><input id="o_org" maxlength="150" autocomplete="organization"></label>
-   <label><span data-k="o_contact">Kontak (Instagram, WhatsApp, atau email)</span><input id="o_contact" maxlength="150"></label>
-   <div class="g2">
-    <label><span data-k="o_pkg">Paket</span><select id="o_pkg"></select></label>
-    <label><span data-k="o_qty">Jumlah video</span><input id="o_qty" type="number" min="1" max="100" value="1" inputmode="numeric"></label>
-   </div>
-   <label><span data-k="o_topic">Topik atau materi</span><textarea id="o_topic" maxlength="800"></textarea></label>
-   <label><span data-k="o_dl">Tenggat (opsional)</span><input id="o_dl" type="date"></label>
-   <label class="hp" aria-hidden="true">Website<input id="o_web" tabindex="-1" autocomplete="off"></label>
-   <button class="cta" type="submit" id="o_send" data-k="o_send">Kirim pesanan</button>
-   <p id="o_msg" role="status"></p>
-  </form>
- </div>
-</section>
-
 <footer class="band">
  <div class="in">
   <h2 style="color:var(--cream)" data-k="h2c">Siap pesan?</h2>
@@ -250,8 +216,8 @@ input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:#353031
 <script>
 {
 const T={
-id:{h1:"Reels kebumian yang benar secara ilmiah",lead:"Video pendek geografi dan geologi untuk akun, sekolah, kampus, bimbel, atau brand kamu: hook di 3 detik pertama, visual AI yang dicek kebenarannya, dan label ilmiah dengan ejaan yang tepat.",f1:"MP4 siap unggah",f2:"hari kerja",f3:"revisi (Standard)",cta:"Pesan sekarang",h2o:"Pesan sekarang",olead:"Isi formulir singkat ini. Saya akan menghubungi lewat kontak yang ditulis untuk membahas brief, harga final, dan jadwal.",opriv:"Data hanya dipakai untuk memproses pesanan, tidak dibagikan ke pihak lain.",o_name:"Nama",o_org:"Instansi / akun",o_contact:"Kontak (Instagram, WhatsApp, atau email)",o_pkg:"Paket",o_qty:"Jumlah video",o_topic:"Topik atau materi",o_dl:"Tenggat (opsional)",o_send:"Kirim pesanan",see:"Lihat hasil karya",seeig:"Lihat semua video di Instagram",mag:"Dapur magma",h2p:"Pilih paket",pnote:"Harga per video. Berlaku untuk pesanan mulai Desember 2026.",h2a:"Tambahan",h2t:"Lama pengerjaan",tnote:"Dihitung dalam hari kerja sejak brief disetujui dan DP diterima.",h2s:"Cara memesan",h2e:"Topik yang sudah pernah dibuat",enote:"Contoh video bisa dilihat di Instagram @elamentari.",h2k:"Ketentuan",h2c:"Siap pesan?",contact:'Kirim DM ke Instagram <a href="https://instagram.com/elamentari">@elamentari</a> berisi topik, target penonton, dan paket yang kamu pilih.',pay:"Pembayaran: transfer bank atau e-wallet (Indonesia), PayPal atau Wise (luar negeri). Biaya transfer ditanggung pemesan.",pop:"Paling sering dipilih",h2u:"Materi kuliah Anda, jadi visual yang langsung dipahami mahasiswa",ulead:"Proses bumi yang sulit dijelaskan dengan kata-kata, kini bisa ditunjukkan. Anda pegang isinya, saya wujudkan visualnya.",pk2:"Paket Akademik",pk2d:"Video 1–3 menit, siap tayang di layar kelas maupun ponsel mahasiswa.",acta:"Mulai dari materi Anda",from:"mulai",per:"/ video",days:"hari",alt:"Contoh Reel: penampang dike dan sill dengan label"},
-en:{h1:"Earth science Reels that get the science right",lead:"Short geography and geology videos for your channel, school, university, tutoring brand or company: a hook in the first 3 seconds, AI visuals checked for accuracy, and science labels spelled correctly.",f1:"upload-ready MP4",f2:"working days",f3:"revisions (Standard)",cta:"Order now",h2o:"Order now",olead:"Fill in this short form. I will contact you at the contact you give to discuss the brief, final price and schedule.",opriv:"Your details are used only to process the order and are never shared.",o_name:"Name",o_org:"Institution / account",o_contact:"Contact (Instagram, WhatsApp or email)",o_pkg:"Package",o_qty:"Number of videos",o_topic:"Topic or material",o_dl:"Deadline (optional)",o_send:"Send order",see:"See my work",seeig:"Watch all videos on Instagram",mag:"Magma chamber",h2p:"Choose a package",pnote:"Prices per video. Valid for orders from December 2026.",h2a:"Add-ons",h2t:"Turnaround",tnote:"Working days, counted from brief approval and deposit.",h2s:"How to order",h2e:"Topics already made",enote:"See finished videos on Instagram @elamentari.",h2k:"Terms",h2c:"Ready to order?",contact:'Send a DM on Instagram to <a href="https://instagram.com/elamentari">@elamentari</a> with your topic, audience and the package you want.',pay:"Payment: PayPal or Wise (international), bank transfer or e-wallet (Indonesia). Transfer fees are paid by the client.",pop:"Most popular",h2u:"Your lecture, turned into visuals students get instantly",ulead:"Earth processes that are hard to explain in words, now shown on screen. You own the content, I bring it to life.",pk2:"Academic package",pk2d:"1–3 minute videos, ready for the lecture hall and for students' phones.",acta:"Start with your material",from:"from",per:"/ video",days:"days",alt:"Sample Reel: labelled cross-section of a dike and a sill"}
+id:{h1:"Reels kebumian yang benar secara ilmiah",lead:"Video pendek geografi dan geologi untuk akun, sekolah, kampus, bimbel, atau brand kamu: hook di 3 detik pertama, visual AI yang dicek kebenarannya, dan label ilmiah dengan ejaan yang tepat.",f1:"MP4 siap unggah",f2:"hari kerja",f3:"revisi (Standard)",cta:"Pesan via DM Instagram",see:"Lihat hasil karya",seeig:"Lihat semua video di Instagram",mag:"Dapur magma",h2p:"Pilih paket",pnote:"Harga per video. Berlaku untuk pesanan mulai Desember 2026.",h2a:"Tambahan",h2t:"Lama pengerjaan",tnote:"Dihitung dalam hari kerja sejak brief disetujui dan DP diterima.",h2s:"Cara memesan",h2e:"Topik yang sudah pernah dibuat",enote:"Contoh video bisa dilihat di Instagram @elamentari.",h2k:"Ketentuan",h2c:"Siap pesan?",contact:'Kirim DM ke Instagram <a href="https://instagram.com/elamentari">@elamentari</a> berisi topik, target penonton, dan paket yang kamu pilih.',pay:"Pembayaran: transfer bank atau e-wallet (Indonesia), PayPal atau Wise (luar negeri). Biaya transfer ditanggung pemesan.",pop:"Paling sering dipilih",h2u:"Materi kuliah Anda, jadi visual yang langsung dipahami mahasiswa",ulead:"Proses bumi yang sulit dijelaskan dengan kata-kata, kini bisa ditunjukkan. Anda pegang isinya, saya wujudkan visualnya.",pk2:"Paket Akademik",pk2d:"Video 1–3 menit, siap tayang di layar kelas maupun ponsel mahasiswa.",acta:"Mulai dari materi Anda",from:"mulai",per:"/ video",days:"hari",alt:"Contoh Reel: penampang dike dan sill dengan label"},
+en:{h1:"Earth science Reels that get the science right",lead:"Short geography and geology videos for your channel, school, university, tutoring brand or company: a hook in the first 3 seconds, AI visuals checked for accuracy, and science labels spelled correctly.",f1:"upload-ready MP4",f2:"working days",f3:"revisions (Standard)",cta:"Order via Instagram DM",see:"See my work",seeig:"Watch all videos on Instagram",mag:"Magma chamber",h2p:"Choose a package",pnote:"Prices per video. Valid for orders from December 2026.",h2a:"Add-ons",h2t:"Turnaround",tnote:"Working days, counted from brief approval and deposit.",h2s:"How to order",h2e:"Topics already made",enote:"See finished videos on Instagram @elamentari.",h2k:"Terms",h2c:"Ready to order?",contact:'Send a DM on Instagram to <a href="https://instagram.com/elamentari">@elamentari</a> with your topic, audience and the package you want.',pay:"Payment: PayPal or Wise (international), bank transfer or e-wallet (Indonesia). Transfer fees are paid by the client.",pop:"Most popular",h2u:"Your lecture, turned into visuals students get instantly",ulead:"Earth processes that are hard to explain in words, now shown on screen. You own the content, I bring it to life.",pk2:"Academic package",pk2d:"1–3 minute videos, ready for the lecture hall and for students' phones.",acta:"Start with your material",from:"from",per:"/ video",days:"days",alt:"Sample Reel: labelled cross-section of a dike and a sill"}
 };
 const P=[
 {n:"Basic",usd:"$35",idr:"Rp250rb",from:0,hot:0,
@@ -302,7 +268,6 @@ function render(L){
  $("steps").innerHTML=S[L].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
  $("chips").innerHTML=C.map(c=>`<span>${c}</span>`).join("");
  $("terms").innerHTML=K[L].map(k=>`<li>${k}</li>`).join("");
- const ps=document.getElementById("o_pkg"),pv=ps.value||"standard";ps.innerHTML=[["basic","Basic"],["standard","Standard"],["premium","Premium 3D"],["akademik",L==="id"?"Paket Akademik":"Academic package"],["unsure",L==="id"?"Belum yakin":"Not sure yet"]].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("");ps.value=pv;
  try{localStorage.setItem("rc-lang",L)}catch(_){}
 }
 let L="id";try{L=localStorage.getItem("rc-lang")||"id"}catch(_){}
@@ -311,31 +276,7 @@ $("l-en").addEventListener("click",()=>render("en"));
 render(L);
 }
 </script>
-<script>
-{
-// Web app URL from Google Apps Script (see SETUP-SHEET.md). Leave empty until connected.
-const API="https://script.google.com/macros/s/AKfycbwxHB2ceo1nG7P9ODHFHAn7pPsDXJHw9XtAZflD4l_NlWUHgh_E65s5SBrGl9VymvZ7/exec";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function send(d){await fetch(API,{method:"POST",mode:"no-cors",body:JSON.stringify(d)})}
 
-/* ---------- public order form ---------- */
-const OM={id:{need:"Nama dan kontak wajib diisi.",sending:"Mengirim…",ok:"Terima kasih, pesanan sudah terkirim. Saya akan segera menghubungi lewat kontak yang ditulis.",fail:"Pesanan belum terkirim. Silakan coba lagi, atau kirim DM ke Instagram @elamentari.",off:"Formulir belum aktif. Untuk sementara, kirim DM ke Instagram @elamentari."},
- en:{need:"Name and contact are required.",sending:"Sending…",ok:"Thank you, your order has been sent. I will contact you soon at the contact you gave.",fail:"The order was not sent. Please try again, or send a DM on Instagram to @elamentari.",off:"The form is not active yet. For now, please send a DM on Instagram to @elamentari."}};
-$("oform").addEventListener("submit",async e=>{
- e.preventDefault();const L=document.documentElement.lang==="en"?"en":"id",m=OM[L],msg=$("o_msg");
- const d={action:"order",name:$("o_name").value.trim(),org:$("o_org").value.trim(),contact:$("o_contact").value.trim(),pkg:$("o_pkg").value,qty:$("o_qty").value,topic:$("o_topic").value.trim(),deadline:$("o_dl").value,lang:L,website:$("o_web").value};
- msg.className="";
- if(!d.name||!d.contact){msg.className="err";msg.textContent=m.need;return}
- if(!API){msg.className="err";msg.textContent=m.off;return}
- $("o_send").disabled=true;msg.textContent=m.sending;
- try{await send(d);msg.className="ok";msg.textContent=m.ok;$("oform").reset();$("o_qty").value=1;$("o_pkg").value="standard"}
- catch(_){msg.className="err";msg.textContent=m.fail}
- $("o_send").disabled=false;
-});
-
-}
-</script>
 
 </body>
 </html>
