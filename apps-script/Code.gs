@@ -10,8 +10,27 @@ const TYPE = { quote: 'Penawaran', dp: 'Invoice DP 50%', final: 'Invoice pelunas
 const ORDER_STATUS = { quote: 'Penawaran dikirim', dp: 'Menunggu DP', final: 'Menunggu pelunasan', full: 'Menunggu pembayaran' };
 const PKG = ['basic', 'standard', 'premium', 'akademik', 'unsure'];
 
+// Run once from the editor (select "setup", then Run) to grant access and create the tabs.
+function setup() {
+  sheet_('Pesanan', ORDER_HEAD);
+  sheet_('Invoice', INV_HEAD);
+  Logger.log('Sheet ready: ' + book_().getUrl());
+}
+
+// Works both when the script is bound to a Sheet and when it is standalone.
+function book_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty('SHEET_ID');
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
+  const ss = SpreadsheetApp.create('ELA MENTARI – Pesanan & Invoice');
+  props.setProperty('SHEET_ID', ss.getId());
+  return ss;
+}
+
 function sheet_(name, head) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = book_();
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
@@ -41,15 +60,17 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, err: 'bad' }); }
 
-  if (d.action === 'order') return order_(d);
-
-  const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-  if (!key || d.key !== key) { Utilities.sleep(800); return json_({ ok: false, err: 'auth' }); }
-
-  if (d.action === 'login') return json_({ ok: true });
-  if (d.action === 'orders') return orders_();
-  if (d.action === 'invoice') return invoice_(d);
-  return json_({ ok: false, err: 'bad' });
+  try {
+    if (d.action === 'order') return order_(d);
+    const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
+    if (!key || d.key !== key) { Utilities.sleep(800); return json_({ ok: false, err: 'auth' }); }
+    if (d.action === 'login') return json_({ ok: true });
+    if (d.action === 'orders') return orders_();
+    if (d.action === 'invoice') return invoice_(d);
+    return json_({ ok: false, err: 'bad' });
+  } catch (err) {
+    return json_({ ok: false, err: 'server: ' + err.message });
+  }
 }
 
 function order_(d) {
