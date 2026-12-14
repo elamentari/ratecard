@@ -1,136 +1,212 @@
 /**
- * Google Apps Script for the ELA MENTARI rate card.
- * - Public: the order form appends a row to the "Pesanan" tab.
- * - Admin (password = Script property ADMIN_KEY): read orders, save invoices to the "Invoice" tab.
- * Setup steps: see SETUP-SHEET.md in this repository.
+ * ELA MENTARI – catatan invoice, klien dan uang masuk.
+ * Kalkulator invoice (invoice.html) mengirim tiap invoice ke sini.
+ * Rupiah → tab "Invoice IDR", dolar → tab "Invoice USD".
+ * Tab "Klien" dan "Ringkasan" terisi otomatis.
+ *
+ * Kata sandi: isi ADMIN_KEY di bawah (atau Script property ADMIN_KEY).
+ * Setelah menempel kode: jalankan setup sekali, lalu Deploy → Manage deployments → New version.
  */
-const ORDER_HEAD = ['Waktu', 'ID pesanan', 'Nama', 'Instansi / akun', 'Kontak', 'Paket', 'Jumlah video', 'Topik / materi', 'Tenggat', 'Bahasa', 'Status'];
-const INV_HEAD = ['Disimpan', 'Nomor', 'Jenis', 'Tanggal', 'Jatuh tempo', 'Klien', 'Instansi', 'Kontak', 'Item', 'Mata uang', 'Subtotal', 'Diskon', 'Total', 'Ditagih', 'ID pesanan', 'Status bayar'];
-const TYPE = { quote: 'Penawaran', dp: 'Invoice DP 50%', final: 'Invoice pelunasan', full: 'Invoice lunas 100%' };
-const ORDER_STATUS = { quote: 'Penawaran dikirim', dp: 'Menunggu DP', final: 'Menunggu pelunasan', full: 'Menunggu pembayaran' };
-const PKG = ['basic', 'standard', 'premium', 'akademik', 'unsure'];
+const ADMIN_KEY = '';
 
-// Run once from the editor (select "setup", then Run) to grant access and create the tabs.
+const PAID = 'Sudah dibayar', UNPAID = 'Belum dibayar', QUOTE = 'Penawaran', CANCEL = 'Batal';
+const STATUS = [UNPAID, PAID, QUOTE, CANCEL];
+const TYPE = { quote: 'Penawaran', dp: 'DP 50%', final: 'Pelunasan 50%', full: 'Lunas 100%' };
+// A Disimpan | B Nomor | C Jenis | D Tanggal | E Jatuh tempo | F Klien | G Instansi | H Kontak | I Item | J Subtotal | K Diskon | L Total | M Ditagih | N Status bayar
+const INV_HEAD = ['Disimpan', 'Nomor', 'Jenis', 'Tanggal', 'Jatuh tempo', 'Klien', 'Instansi', 'Kontak', 'Item',
+                  'Subtotal', 'Diskon', 'Total', 'Ditagih', 'Status bayar'];
+const CLIENT_HEAD = ['Nama', 'Instansi', 'Kontak', 'Invoice pertama', 'Invoice terakhir',
+                     'Diterima IDR', 'Diterima USD', 'Belum dibayar IDR', 'Belum dibayar USD'];
+const MONTHS = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const FMT = { IDR: '"Rp"#,##0', USD: '"$"#,##0.00' };
+
+/** Jalankan sekali dari editor: memberi izin dan menyiapkan semua tab. */
 function setup() {
-  sheet_('Pesanan', ORDER_HEAD);
-  sheet_('Invoice', INV_HEAD);
-  Logger.log('Sheet ready: ' + book_().getUrl());
+  invSheet_('IDR');
+  invSheet_('USD');
+  clientSheet_();
+  summarySheet_();
+  Logger.log('Sheet siap: ' + book_().getUrl());
 }
 
-// Works both when the script is bound to a Sheet and when it is standalone.
 function book_() {
   const active = SpreadsheetApp.getActiveSpreadsheet();
   if (active) return active;
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('SHEET_ID');
   if (id) { try { return SpreadsheetApp.openById(id); } catch (e) {} }
-  const ss = SpreadsheetApp.create('ELA MENTARI – Pesanan & Invoice');
+  const ss = SpreadsheetApp.create('ELA MENTARI – Invoice & Klien');
   props.setProperty('SHEET_ID', ss.getId());
   return ss;
 }
 
-function sheet_(name, head) {
+function newSheet_(name, head) {
   const ss = book_();
   let sh = ss.getSheetByName(name);
-  if (!sh) {
-    sh = ss.insertSheet(name);
-    sh.appendRow(head);
-    sh.setFrozenRows(1);
-    sh.getRange(1, 1, 1, head.length).setFontWeight('bold');
+  if (sh) return { sh: sh, created: false };
+  sh = ss.insertSheet(name);
+  sh.appendRow(head);
+  sh.setFrozenRows(1);
+  sh.getRange(1, 1, 1, head.length).setFontWeight('bold').setBackground('#353031').setFontColor('#fff9f1');
+  return { sh: sh, created: true };
+}
+
+function invSheet_(cur) {
+  const r = newSheet_('Invoice ' + cur, INV_HEAD), sh = r.sh;
+  if (r.created) {
+    sh.getRange('A2:A').setNumberFormat('d mmm yyyy hh:mm');
+    sh.getRange('D2:E').setNumberFormat('d mmm yyyy');
+    sh.getRange('J2:M').setNumberFormat(FMT[cur]);
+    sh.getRange('N2:N').setDataValidation(
+      SpreadsheetApp.newDataValidation().requireValueInList(STATUS, true).setAllowInvalid(false).build());
+    sh.setColumnWidth(9, 320);
   }
   return sh;
 }
 
-// Text from the public form: trimmed, limited, and never read as a formula.
+function clientSheet_() {
+  const r = newSheet_('Klien', CLIENT_HEAD), sh = r.sh;
+  if (r.created) {
+    sh.getRange('D2:E').setNumberFormat('d mmm yyyy');
+    sh.getRange('F2:F').setNumberFormat(FMT.IDR); sh.getRange('H2:H').setNumberFormat(FMT.IDR);
+    sh.getRange('G2:G').setNumberFormat(FMT.USD); sh.getRange('I2:I').setNumberFormat(FMT.USD);
+  }
+  return sh;
+}
+
+function summarySheet_() {
+  const ss = book_();
+  if (ss.getSheetByName('Ringkasan')) return ss.getSheetByName('Ringkasan');
+  const sh = ss.insertSheet('Ringkasan', 0);
+  const sum = function (cur, status, extra) {
+    return "SUMIFS('Invoice " + cur + "'!$M:$M,'Invoice " + cur + "'!$N:$N,\"" + status + "\"" + (extra || '') + ')';
+  };
+  const yr = function (cur) {
+    return ",'Invoice " + cur + "'!$D:$D,\">=\"&DATE($B$1,1,1),'Invoice " + cur + "'!$D:$D,\"<\"&DATE($B$1+1,1,1)";
+  };
+  sh.getRange('A1:B1').setValues([['Tahun', new Date().getFullYear()]]);
+  sh.getRange('A3:C3').setValues([['', 'Rupiah (IDR)', 'Dolar (USD)']]);
+  sh.getRange('A4:A8').setValues([['Uang diterima (semua)'], ['Belum dibayar'], ['Uang diterima tahun ini'], ['Jumlah invoice'], ['Jumlah klien']]);
+  sh.getRange('B4').setFormula('=' + sum('IDR', PAID));
+  sh.getRange('C4').setFormula('=' + sum('USD', PAID));
+  sh.getRange('B5').setFormula('=' + sum('IDR', UNPAID));
+  sh.getRange('C5').setFormula('=' + sum('USD', UNPAID));
+  sh.getRange('B6').setFormula('=' + sum('IDR', PAID, yr('IDR')));
+  sh.getRange('C6').setFormula('=' + sum('USD', PAID, yr('USD')));
+  sh.getRange('B7').setFormula("=COUNTA('Invoice IDR'!$B$2:$B)");
+  sh.getRange('C7').setFormula("=COUNTA('Invoice USD'!$B$2:$B)");
+  sh.getRange('B8').setFormula('=COUNTA(Klien!$A$2:$A)');
+  sh.getRange('A10:C10').setValues([['Bulan (tahun di B1)', 'Diterima IDR', 'Diterima USD']]);
+  for (let m = 1; m <= 12; m++) {
+    const row = 10 + m;
+    sh.getRange(row, 1).setValue(MONTHS[m - 1]);
+    ['IDR', 'USD'].forEach(function (cur, i) {
+      sh.getRange(row, 2 + i).setFormula('=' + sum(cur, PAID,
+        ",'Invoice " + cur + "'!$D:$D,\">=\"&DATE($B$1," + m + ",1),'Invoice " + cur + "'!$D:$D,\"<\"&DATE($B$1," + (m + 1) + ",1)"));
+    });
+  }
+  sh.getRange('B4:B6').setNumberFormat(FMT.IDR); sh.getRange('C4:C6').setNumberFormat(FMT.USD);
+  sh.getRange('B11:B22').setNumberFormat(FMT.IDR); sh.getRange('C11:C22').setNumberFormat(FMT.USD);
+  sh.getRange('A3:C3').setFontWeight('bold'); sh.getRange('A10:C10').setFontWeight('bold');
+  sh.getRange('A1').setFontWeight('bold');
+  sh.getRange('B4:C4').setFontWeight('bold').setBackground('#ffb347');
+  sh.setColumnWidth(1, 220); sh.setColumnWidth(2, 160); sh.setColumnWidth(3, 160);
+  return sh;
+}
+
+// Teks dari halaman: dipotong, dan tidak pernah dibaca sebagai rumus.
 function txt_(v, max) {
   let s = String(v == null ? '' : v).trim().slice(0, max);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
 }
 
-function json_(o) {
-  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+function day_(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : '';
 }
 
-function doGet() {
-  return json_({ ok: true, service: 'ratecard' });
+function out_(o, cb) {
+  const body = JSON.stringify(o);
+  if (cb && /^[A-Za-z_$][\w$]{0,60}$/.test(cb)) {
+    return ContentService.createTextOutput(cb + '(' + body + ')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (!p.p) return out_({ ok: true, service: 'ratecard' }, p.callback);
+  let d;
+  try { d = JSON.parse(p.p); } catch (err) { return out_({ ok: false, err: 'bad' }, p.callback); }
+  return out_(handle_(d), p.callback);
 }
 
 function doPost(e) {
   let d;
-  try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, err: 'bad' }); }
+  try { d = JSON.parse(e.postData.contents); } catch (err) { return out_({ ok: false, err: 'bad' }); }
+  return out_(handle_(d));
+}
 
+function handle_(d) {
   try {
-    if (d.action === 'order') return order_(d);
-    const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY');
-    if (!key || d.key !== key) { Utilities.sleep(800); return json_({ ok: false, err: 'auth' }); }
-    if (d.action === 'login') return json_({ ok: true });
-    if (d.action === 'orders') return orders_();
+    const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || ADMIN_KEY;
+    if (!key || d.key !== key) { Utilities.sleep(800); return { ok: false, err: 'auth' }; }
+    if (d.action === 'ping') return { ok: true };
     if (d.action === 'invoice') return invoice_(d);
-    return json_({ ok: false, err: 'bad' });
+    return { ok: false, err: 'bad' };
   } catch (err) {
-    return json_({ ok: false, err: 'server: ' + err.message });
+    return { ok: false, err: 'server: ' + err.message };
   }
-}
-
-function order_(d) {
-  if (d.website) return json_({ ok: true, id: '' });            // spam trap
-  const name = txt_(d.name, 100), contact = txt_(d.contact, 150);
-  if (!name || !contact) return json_({ ok: false, err: 'missing' });
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const id = 'ORD-' + Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyMMdd-HHmmss');
-    const qty = Math.min(100, Math.max(1, parseInt(d.qty, 10) || 1));
-    sheet_('Pesanan', ORDER_HEAD).appendRow([
-      new Date(), id, name, txt_(d.org, 150), contact,
-      PKG.indexOf(d.pkg) >= 0 ? d.pkg : 'unsure', qty,
-      txt_(d.topic, 800), txt_(d.deadline, 20), d.lang === 'en' ? 'en' : 'id', 'Baru'
-    ]);
-    return json_({ ok: true, id: id });
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function orders_() {
-  const v = sheet_('Pesanan', ORDER_HEAD).getDataRange().getValues();
-  v.shift();
-  const rows = v.slice(-40).reverse().map(function (r) {
-    return { time: r[0], id: r[1], name: r[2], org: r[3], contact: r[4], pkg: r[5], qty: r[6], topic: r[7],
-             deadline: r[8] instanceof Date ? Utilities.formatDate(r[8], 'Asia/Jakarta', 'yyyy-MM-dd') : r[8],
-             lang: r[9], status: r[10] };
-  });
-  return json_({ ok: true, rows: rows });
 }
 
 function invoice_(d) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    const sh = sheet_('Invoice', INV_HEAD);
-    const no = txt_(d.no, 60);
-    const row = [new Date(), no, TYPE[d.type] || d.type, txt_(d.date, 20), txt_(d.due, 20), txt_(d.cname, 100),
-                 txt_(d.corg, 150), txt_(d.ccontact, 150), txt_(d.items, 1000), txt_(d.cur, 3),
-                 Number(d.sub) || 0, Number(d.disc) || 0, Number(d.total) || 0, Number(d.billed) || 0,
-                 txt_(d.orderId, 40)];
-    const nos = sh.getRange(1, 2, sh.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });
-    const at = nos.indexOf(no);
-    let updated = false;
-    if (at > 0) {
-      sh.getRange(at + 1, 1, 1, row.length).setValues([row]);   // keeps the "Status bayar" column
-      updated = true;
-    } else {
-      sh.appendRow(row.concat(['Belum dibayar']));
+    const cur = d.cur === 'USD' ? 'USD' : 'IDR';
+    const sh = invSheet_(cur);
+    clientSheet_(); summarySheet_();
+    const no = txt_(d.no, 60), jenis = TYPE[d.type] || txt_(d.type, 30), name = txt_(d.cname, 100);
+    const status = d.type === 'quote' ? QUOTE : (d.paid ? PAID : UNPAID);
+    const row = [new Date(), no, jenis, day_(d.date), day_(d.due), name, txt_(d.corg, 150), txt_(d.ccontact, 150),
+                 txt_(d.items, 1000), Number(d.sub) || 0, Number(d.disc) || 0, Number(d.total) || 0, Number(d.billed) || 0, status];
+
+    // Satu baris per nomor + jenis: DP dan pelunasan tercatat terpisah, menyimpan ulang memperbarui baris yang sama.
+    const last = sh.getLastRow();
+    let at = -1;
+    if (last > 1) {
+      const keys = sh.getRange(2, 2, last - 1, 2).getValues();
+      for (let i = 0; i < keys.length; i++) if (String(keys[i][0]) === no && String(keys[i][1]) === jenis) { at = i + 2; break; }
     }
-    if (d.orderId) {
-      const os = sheet_('Pesanan', ORDER_HEAD);
-      const ids = os.getRange(1, 2, os.getLastRow(), 1).getValues().map(function (r) { return String(r[0]); });
-      const oi = ids.indexOf(String(d.orderId));
-      if (oi > 0) os.getRange(oi + 1, 11).setValue(ORDER_STATUS[d.type] || 'Invoice dibuat');
-    }
-    return json_({ ok: true, updated: updated });
+    if (at > 0) sh.getRange(at, 1, 1, row.length).setValues([row]);
+    else sh.appendRow(row);
+
+    if (name) client_(name, txt_(d.corg, 150), txt_(d.ccontact, 150), day_(d.date));
+    return { ok: true, tab: 'Invoice ' + cur, updated: at > 0 };
   } finally {
     lock.releaseLock();
   }
+}
+
+function client_(name, org, contact, date) {
+  const sh = clientSheet_();
+  const last = sh.getLastRow();
+  let at = -1;
+  if (last > 1) {
+    const names = sh.getRange(2, 1, last - 1, 1).getValues();
+    for (let i = 0; i < names.length; i++) if (String(names[i][0]).toLowerCase() === name.toLowerCase()) { at = i + 2; break; }
+  }
+  if (at > 0) {
+    if (org) sh.getRange(at, 2).setValue(org);
+    if (contact) sh.getRange(at, 3).setValue(contact);
+    if (date) sh.getRange(at, 5).setValue(date);
+    return;
+  }
+  const r = last + 1;
+  const f = function (cur, status) {
+    return "=SUMIFS('Invoice " + cur + "'!$M:$M,'Invoice " + cur + "'!$F:$F,$A" + r + ",'Invoice " + cur + "'!$N:$N,\"" + status + '")';
+  };
+  sh.getRange(r, 1, 1, 9).setValues([[name, org, contact, date, date, '', '', '', '']]);
+  sh.getRange(r, 6, 1, 4).setFormulas([[f('IDR', PAID), f('USD', PAID), f('IDR', UNPAID), f('USD', UNPAID)]]);
 }

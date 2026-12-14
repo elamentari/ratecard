@@ -1,49 +1,25 @@
-# Menghubungkan price list ke Google Sheet
+# Google Sheet untuk invoice, klien, dan uang masuk
 
-Formulir **Pesan sekarang** di price list akan otomatis menulis ke tab **Pesanan** di Google Sheet. Tombol **Admin** di bagian bawah halaman memakai kata sandi yang hanya kamu yang tahu. Di area admin kamu bisa melihat pesanan masuk, membuat invoice, dan menyimpannya ke tab **Invoice**.
+Setiap invoice yang disimpan dari `invoice.html` dengan tombol **Simpan ke Sheet** otomatis masuk ke Google Sheet:
 
-Waktu yang dibutuhkan sekitar 10 menit, dan cukup dilakukan sekali.
+| Tab | Isi |
+|---|---|
+| **Ringkasan** | Uang diterima dan belum dibayar, dipisah IDR dan USD, total per tahun dan per bulan |
+| **Invoice IDR** | Semua invoice dalam rupiah |
+| **Invoice USD** | Semua invoice dalam dolar |
+| **Klien** | Daftar klien beserta total uang diterima dan sisa tagihan per mata uang |
 
-## 1. Buat Google Sheet
-1. Buka https://sheets.new (masuk dengan akun Google kamu).
-2. Beri nama, misalnya `ELA MENTARI – Pesanan & Invoice`.
+## Pasang atau perbarui script
+1. Buka Apps Script kamu, hapus semua isi `Code.gs`, lalu tempel isi file [`apps-script/Code.gs`](apps-script/Code.gs) (klik **Raw**, lalu salin semua).
+2. Di baris `const ADMIN_KEY = '';`, isi kata sandi di antara tanda kutip. Simpan.
+3. Di dropdown fungsi, pilih **setup**, lalu klik **Run**. Izinkan akses jika diminta.
+4. Pilih **Deploy → Manage deployments**, klik **ikon pensil**, lalu set **Version: New version** dan **Who has access: Anyone**. Klik **Deploy**. Dengan cara ini URL-nya tetap sama.
 
-Tab `Pesanan` dan `Invoice` akan dibuat otomatis saat data pertama masuk.
-
-## 2. Pasang script
-1. Di Sheet itu, klik **Extensions → Apps Script**.
-2. Hapus isi `Code.gs`, lalu tempel seluruh isi file [`apps-script/Code.gs`](apps-script/Code.gs) dari repo ini.
-3. Klik ikon **Save**.
-
-## 3. Buat kata sandi admin
-1. Di Apps Script, klik **Project Settings** (ikon roda gigi).
-2. Di bagian **Script properties**, klik **Add script property**:
-   - Property: `ADMIN_KEY`
-   - Value: kata sandi admin kamu, minimal 12 karakter.
-3. Klik **Save script properties**.
-
-Kata sandi ini hanya tersimpan di akun Google kamu, tidak ada di GitHub.
-
-## 4. Deploy sebagai web app
-1. Klik **Deploy → New deployment**.
-2. Di ikon roda gigi **Select type**, pilih **Web app**.
-3. Isi pengaturannya:
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-4. Klik **Deploy**, lalu **Authorize access** dan pilih akun kamu. Jika muncul peringatan "Google hasn't verified this app", klik **Advanced → Go to … (unsafe)**. Ini aman karena script-nya milik kamu sendiri.
-5. Salin **Web app URL** (berakhiran `/exec`).
-
-## 5. Pasang URL di halaman
-Kirim URL itu ke Claude, atau ubah sendiri di `index.html`:
-
-```js
-const API="https://script.google.com/macros/s/XXXX/exec";
-```
-
-## Kalau script diubah nanti
-Pilih **Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy**. Dengan cara ini URL-nya tetap sama.
-
-## Catatan keamanan
-- Siapa pun bisa **mengirim** pesanan lewat formulir, tapi hanya pemegang kata sandi yang bisa **membaca** daftar pesanan.
-- Nomor rekening yang kamu isi di invoice hanya tersimpan di browser perangkatmu, tidak masuk ke Sheet atau GitHub.
-- Kolom **Status bayar** di tab Invoice dan **Status** di tab Pesanan bisa kamu ubah manual di Sheet.
+## Cara pakai
+- Di `invoice.html`, isi **Kata sandi Sheet** sekali saja. Kata sandi tersimpan di browser perangkat kamu.
+- Pilih **Status pembayaran**, lalu klik **Simpan ke Sheet**.
+- Invoice DP dan pelunasan dengan nomor yang sama tercatat sebagai dua baris. Kalau invoice yang sama disimpan ulang, barisnya diperbarui, bukan ditambah.
+- Klien yang sudah membayar bisa ditandai lewat dua cara:
+  - Di halaman invoice: ubah status ke *Sudah dibayar*, lalu simpan ulang.
+  - Di Sheet: pilih *Sudah dibayar* di kolom **Status bayar**.
+- Uang per bulan dihitung dari **tanggal invoice**. Tahun di tab Ringkasan bisa diganti di sel **B1**.

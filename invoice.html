@@ -85,6 +85,7 @@ td small{display:block;color:#6e6667;font-size:13px}
   <div class="seg" role="group" aria-label="Bahasa invoice"><button id="lg-id">ID</button><button id="lg-en">EN</button></div>
   <div class="seg" role="group" aria-label="Mata uang"><button id="cu-idr">Rp</button><button id="cu-usd">$</button></div>
   <button class="btn" id="new" type="button">Invoice baru</button>
+  <button class="btn" id="tosheet" type="button">Simpan ke Sheet</button>
   <button class="btn pri" id="print" type="button">Cetak / simpan PDF</button>
  </div>
 </div>
@@ -105,6 +106,8 @@ td small{display:block;color:#6e6667;font-size:13px}
     <label>Tanggal<input id="date" type="date"></label>
    </div>
    <label>Jatuh tempo<input id="due" type="date"></label>
+   <label>Status pembayaran (untuk Sheet)<select id="paid"><option value="">Belum dibayar</option><option value="1">Sudah dibayar</option></select></label>
+   <p class="hint" id="sstat" role="status"></p>
   </fieldset>
 
   <fieldset>
@@ -133,6 +136,12 @@ td small{display:block;color:#6e6667;font-size:13px}
   </fieldset>
 
   <fieldset>
+   <legend>Google Sheet</legend>
+   <label>Kata sandi Sheet (tersimpan di perangkat ini)<input id="skey" type="password" autocomplete="current-password"></label>
+   <p class="hint">Rupiah masuk ke tab Invoice IDR, dolar ke tab Invoice USD. Klien dan total uang masuk tercatat otomatis.</p>
+  </fieldset>
+
+  <fieldset>
    <legend>Catatan di invoice</legend>
    <textarea id="note" placeholder="Kosongkan untuk memakai ketentuan standar"></textarea>
   </fieldset>
@@ -157,6 +166,13 @@ const T={
   note:"A 50% deposit is paid before production starts. The balance is paid before the final files are delivered.\nTransfer fees are paid by the client.\nThe deposit is non-refundable once the script is approved.\nUsage rights pass to the client after full payment."}
 };
 const $=id=>document.getElementById(id);
+const API="https://script.google.com/macros/s/AKfycbwxHB2ceo1nG7P9ODHFHAn7pPsDXJHw9XtAZflD4l_NlWUHgh_E65s5SBrGl9VymvZ7/exec";
+let jn=0;
+function jsonp(d){return new Promise((ok,no)=>{const cb="__inv"+(++jn)+Date.now(),sc=document.createElement("script");let done=false;
+ const end=()=>{done=true;delete window[cb];sc.remove();clearTimeout(tm)};
+ const tm=setTimeout(()=>{if(!done){end();no(new Error("timeout"))}},25000);
+ window[cb]=r=>{end();ok(r)};sc.onerror=()=>{if(!done){end();no(new Error("network"))}};
+ sc.src=API+"?p="+encodeURIComponent(JSON.stringify(d))+"&callback="+cb;document.head.appendChild(sc)})}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -185,7 +201,7 @@ function calc(){
  if(xr)discs.push({label:T[lang].extra(xr),v:after*xr/100});
  const dsum=discs.reduce((a,d)=>a+d.v,0),total=Math.max(0,sub-dsum);
  const r2=v=>cur==="idr"?Math.round(v):Math.round(v*100)/100;
- const dp=r2(total/2);return{rows,discs,sub,dsum,total:r2(total),dp,rest:r2(total)-dp};
+ const dp=r2(total/2);return{rows,discs,sub:r2(sub),dsum:r2(dsum),total:r2(total),dp,rest:r2(total)-dp};
 }
 function itemsUI(){
  $("items").innerHTML=S.items.map((it,i)=>`<div class="item">
@@ -234,11 +250,11 @@ function paper(){
   <div class="sign"><p>${t.regards},</p><div class="ln">${esc(P.sign||P.sname||"")}</div></div>
  </div>`;
 }
-const F=["type","no","date","due","cname","corg","ccontact","disc","note"],PF=["sname","sig","pay","sign"];
+const F=["type","no","date","due","paid","cname","corg","ccontact","disc","note"],PF=["sname","sig","pay","sign","skey"];
 function fill(){F.forEach(k=>$(k).value=S[k]??"");PF.forEach(k=>$(k).value=P[k]??"");
  $("lg-id").setAttribute("aria-pressed",lang==="id");$("lg-en").setAttribute("aria-pressed",lang==="en");
- $("cu-idr").setAttribute("aria-pressed",cur==="idr");$("cu-usd").setAttribute("aria-pressed",cur==="usd");itemsUI();paper()}
-F.forEach(k=>$(k).addEventListener("input",()=>{S[k]=$(k).value;paper();save()}));
+ $("cu-idr").setAttribute("aria-pressed",cur==="idr");$("cu-usd").setAttribute("aria-pressed",cur==="usd");$("paid").disabled=S.type==="quote";itemsUI();paper()}
+F.forEach(k=>$(k).addEventListener("input",()=>{S[k]=$(k).value;$("paid").disabled=S.type==="quote";paper();save()}));
 PF.forEach(k=>$(k).addEventListener("input",()=>{P[k]=$(k).value;paper();save()}));
 $("items").addEventListener("input",e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null)return;const it=S.items[i];
  if(el.type==="checkbox")it[f]=el.checked;else if(f==="price")it.price=el.value===""?null:el.value;else it[f]=el.value;
@@ -250,6 +266,17 @@ $("lg-id").addEventListener("click",()=>setLang("id"));$("lg-en").addEventListen
 $("cu-idr").addEventListener("click",()=>setCur("idr"));$("cu-usd").addEventListener("click",()=>setCur("usd"));
 $("new").addEventListener("click",()=>{S=fresh();fill();save()});
 $("print").addEventListener("click",()=>{const old=document.title;document.title=[S.no,S.cname].filter(Boolean).join(" - ")||"invoice";try{window.print()}catch(_){}setTimeout(()=>document.title=old,1000)});
+$("tosheet").addEventListener("click",async()=>{
+ const st=$("sstat"),b=$("tosheet");
+ if(!P.skey){st.textContent="Isi kata sandi Sheet dulu di bagian Google Sheet.";$("skey").focus();return}
+ const c=calc(),ex=it=>[it.rush&&"kilat",it.ads&&"hak iklan",Number(it.rev)>0&&`${it.rev}× revisi`,it.wide&&"16:9"].filter(Boolean).join(", ");
+ const items=c.rows.map(r=>`${r.q}× ${PK[r.it.pkg].n.id}${ex(r.it)?" ("+ex(r.it)+")":""}`).join("; ");
+ b.disabled=true;st.textContent="Menyimpan ke Google Sheet…";
+ try{const r=await jsonp({action:"invoice",key:P.skey,no:S.no,type:S.type,date:S.date,due:S.due,cname:S.cname,corg:S.corg,ccontact:S.ccontact,items,cur:cur.toUpperCase(),sub:c.sub,disc:c.dsum,total:c.total,billed:{quote:c.total,dp:c.dp,final:c.rest,full:c.total}[S.type],paid:S.type!=="quote"&&!!S.paid});
+  if(!r||!r.ok)throw new Error(r&&r.err||"fail");st.textContent=`Tersimpan di tab ${r.tab} (${r.updated?"diperbarui":"baris baru"}).`}
+ catch(err){st.textContent=err.message==="auth"?"Kata sandi Sheet salah.":err.message==="timeout"||err.message==="network"?"Tidak ada balasan dari Google. Pastikan Apps Script sudah di-deploy versi terbaru.":"Gagal menyimpan ("+err.message+")."}
+ b.disabled=false;
+});
 fill();
 }
 </script>
