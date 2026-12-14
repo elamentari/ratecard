@@ -474,7 +474,7 @@ render(L);
 const API="https://script.google.com/macros/s/AKfycbzxtOK8PXhwvcicV_NfBEcn5qqiPN7v_pG1fzmch2u1iG1IULMzdoYWQjgUdVAzBuUm7g/exec";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function api(d){if(!API)throw new Error("noapi");const r=await fetch(API,{method:"POST",body:JSON.stringify(d)});return r.json()}
+async function api(d){if(!API)throw new Error("noapi");let r;try{r=await fetch(API,{method:"POST",body:JSON.stringify(d)})}catch(_){throw new Error("network")}const t=await r.text();try{return JSON.parse(t)}catch(_){throw new Error("notjson")}}
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(_){}}};
 
 /* ---------- public order form ---------- */
@@ -487,8 +487,8 @@ $("oform").addEventListener("submit",async e=>{
  if(!d.name||!d.contact){msg.className="err";msg.textContent=m.need;return}
  if(!API){msg.className="err";msg.textContent=m.off;return}
  $("o_send").disabled=true;msg.textContent=m.sending;
- try{const r=await api(d);if(!r.ok)throw 0;msg.className="ok";msg.textContent=m.ok(r.id||"");$("oform").reset();$("o_qty").value=1;$("o_pkg").value="standard"}
- catch(_){msg.className="err";msg.textContent=m.fail}
+ try{const r=await api(d);if(!r.ok)throw new Error(r.err||"fail");msg.className="ok";msg.textContent=m.ok(r.id||"");$("oform").reset();$("o_qty").value=1;$("o_pkg").value="standard"}
+ catch(err){msg.className="err";msg.textContent=m.fail+" ("+err.message+")"}
  $("o_send").disabled=false;
 });
 
