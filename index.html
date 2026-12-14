@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commission rate card</title>
+<meta name="claude:search" content="A commission rate card for custom Earth Science Reels and YouTube videos: three packages with prices, an academic package for lecturers and professors, add-ons, the ordering process, example topics and terms. Buttons link to the Instagram account to see finished videos. It switches between Indonesian with rupiah prices and English with dollar prices. A charcoal header shows a phone with a labelled geological cross-section of a dike and a sill. Also called a price list or pricing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff9f1,#1f1b1c);--ink:light-dark(#353031,#f3ede6);--mute:light-dark(#6e6667,#b3aaa6);--char:#353031;--cream:#fff9f1;--sand:light-dark(#f4ebe0,#2a2526);--line:light-dark(#e4dbd0,#463f40);--amb:#ffb347;--card:light-dark(#ffffff,#2a2526)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;font-stretch:125%;letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-bottom:24px}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:var(--char);color:var(--cream);padding-top:20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.brand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:16px;background:var(--cream);color:var(--char);border-radius:999px;padding:10px 20px;display:flex;gap:28px}
+.brand span{font-weight:400}
+.lang{display:flex;background:#ffffff1a;border-radius:999px;padding:4px}
+.lang button{font:600 15px Inter,sans-serif;border:0;background:none;color:var(--cream);min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--cream);color:var(--char)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero p.lead{font-size:18px;color:#e6ddd4;margin:18px 0 26px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:12px 28px}
+.facts div{font-size:15px;color:#e6ddd4}
+.facts b{display:block;font:800 28px Archivo,sans-serif;font-stretch:125%;color:var(--amb)}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:28px;border-radius:12px;background:var(--amb);color:var(--char);font-weight:700;text-decoration:none}
+.cta2{background:none;border:2px solid var(--cream);color:var(--cream);margin-left:10px}
+.ig{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.ig .cta{margin:0}
+.phone{width:min(300px,100%);margin:0 auto;display:block;filter:drop-shadow(0 24px 40px #0007)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.card.hot{border:2px solid var(--amb);box-shadow:0 0 0 4px #ffb34733}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;background:var(--amb);color:var(--char);border-radius:999px;padding:3px 10px}
+.price{font:800 clamp(34px,4vw,44px) Archivo,sans-serif;font-stretch:125%;line-height:1}
+.price small{font:500 15px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.meta{color:var(--mute);font-size:15px}
+ul{margin:0;padding-left:20px}
+li{margin:5px 0}
+.sand{background:var(--sand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.add{display:grid;gap:0}
+.add div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.add b{white-space:nowrap;color:var(--ink);background:var(--amb);color:var(--char);border-radius:6px;padding:0 8px;align-self:center}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps div{border-top:4px solid var(--ink);padding-top:12px;font-size:15px}
+.steps b{display:block;font:800 17px Inter,sans-serif;margin-bottom:4px}
+.time{display:grid;gap:10px;margin-top:28px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar span{display:block;height:26px;border-radius:6px;background:var(--amb);color:var(--char);font-size:13px;font-weight:700;padding:4px 10px;white-space:nowrap}
+.aca{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.aca .lead2{font-size:18px;color:var(--mute);margin:-8px 0 20px;max-width:36em}
+.aca ul{columns:1}
+.aca li{margin:0 0 10px}
+.aca li{break-inside:avoid}
+.box{background:var(--char);color:var(--cream);border-radius:18px;padding:28px;display:grid;gap:14px}
+.box .price{color:var(--amb)}
+.box .price small{color:#cfc6bd}
+.box .row{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff26;padding-top:12px;font-size:15px}
+.box .row b{color:var(--amb);text-align:right;flex:0 1 9em}
+@media(max-width:900px){.aca{grid-template-columns:minmax(0,1fr)}.aca ul{columns:1}}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:15px}
+.terms li{margin:8px 0}
+footer.band{background:var(--char);color:#e6ddd4}
+footer a{color:var(--amb);font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+footer .note{color:#b9afa8}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.pk{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{width:min(240px,70%)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <nav>
+   <div class="brand">ELA MENTARI <span>earth</span><span>science</span></div>
+   <div class="lang" role="group" aria-label="Language">
+    <button id="l-id" aria-pressed="true">ID · Rp</button>
+    <button id="l-en" aria-pressed="false">EN · $</button>
+   </div>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1 data-k="h1">Reels kebumian yang benar secara ilmiah</h1>
+    <p class="lead" data-k="lead">Video pendek geografi dan geologi untuk akun, sekolah, kampus, bimbel, atau brand kamu: hook di 3 detik pertama, visual AI yang dicek kebenarannya, dan label ilmiah dengan ejaan yang tepat.</p>
+    <div class="facts">
+     <div><b>1080×1920</b><span data-k="f1">MP4 siap unggah</span></div>
+     <div><b>3–10</b><span data-k="f2">hari kerja</span></div>
+     <div><b>2×</b><span data-k="f3">revisi (Standard)</span></div>
+    </div>
+    <a class="cta" href="https://instagram.com/elamentari" data-k="cta">Pesan lewat DM @elamentari</a><a class="cta cta2" href="https://instagram.com/elamentari" data-k="see">Lihat hasil karya</a>
+   </div>
+   <svg class="phone" viewBox="0 0 300 560" role="img" aria-label="Contoh Reel: penampang dike dan sill dengan label">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb7d6"/><stop offset="1" stop-color="#cfe6ee"/></linearGradient>
+     <linearGradient id="mg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+     <clipPath id="scr"><rect x="14" y="14" width="272" height="532" rx="30"/></clipPath>
+    </defs>
+    <rect width="300" height="560" rx="42" fill="#0a0f0f"/>
+    <g clip-path="url(#scr)">
+     <rect x="14" y="14" width="272" height="532" fill="url(#sky)"/>
+     <path d="M14 232 C80 222 140 238 200 226 S270 230 286 224 V546 H14Z" fill="#e7c391"/>
+     <path d="M14 278 C80 268 150 286 210 272 S270 276 286 270 V546 H14Z" fill="#c98f5a"/>
+     <path d="M14 330 C90 320 150 338 220 324 S270 328 286 322 V546 H14Z" fill="#9b6a45"/>
+     <path d="M14 384 C90 374 160 392 220 378 S270 382 286 376 V546 H14Z" fill="#6f5a4a"/>
+     <path d="M14 440 C90 432 160 448 230 436 S270 440 286 434 V546 H14Z" fill="#4a3f38"/>
+     <path d="M14 232 C80 222 140 238 200 226 S270 230 286 224 L286 228 C270 234 220 232 200 230 S80 226 14 236Z" fill="#fff6" />
+     <path d="M118 546 L118 332 C130 330 140 330 150 330 L152 546Z" fill="url(#mg)"/>
+     <path d="M118 236 C122 236 138 238 146 238 L150 330 L118 332Z" fill="url(#mg)"/>
+     <path d="M146 328 C190 334 236 322 286 326 L286 338 C236 334 190 346 150 342Z" fill="url(#mg)"/>
+     <path d="M14 546 V506 C100 498 200 512 286 502 V546Z" fill="#ff5a1f" opacity=".85"/>
+     <rect x="40" y="34" width="220" height="22" rx="11" fill="#fff9f1" opacity=".92"/>
+     <text x="52" y="49" fill="#353031" font-family="Archivo,sans-serif" font-stretch="125%" font-weight="700" font-size="9">ELA MENTARI</text>
+     <text x="150" y="49" text-anchor="middle" fill="#353031" font-family="Archivo,sans-serif" font-stretch="125%" font-size="9">earth</text>
+     <text x="248" y="49" text-anchor="end" fill="#353031" font-family="Archivo,sans-serif" font-stretch="125%" font-size="9">science</text>
+     <circle cx="252" cy="470" r="13" fill="#d9d7dc" stroke="#fff9f1" stroke-width="2"/><path d="M243 480 a9 9 0 0 1 18 0Z" fill="#353031"/><circle cx="252" cy="467" r="5" fill="#353031"/>
+     <text x="150" y="118" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="900" font-size="22" style="paint-order:stroke" stroke="#0005" stroke-width="3">Magma yang sama,</text>
+     <text x="150" y="145" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="900" font-size="22" style="paint-order:stroke" stroke="#0005" stroke-width="3">dua bentuk berbeda</text>
+     <line x1="76" y1="300" x2="132" y2="300" stroke="#fff" stroke-width="2"/><circle cx="133" cy="300" r="5" fill="#fff" stroke="#0c0c0e99" stroke-width="2"/>
+     <rect x="24" y="284" width="54" height="32" rx="7" fill="#0c0c0e9e" stroke="#fff" stroke-width="1.5"/>
+     <text x="51" y="305" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="900" font-size="14">Dike</text>
+     <line x1="236" y1="300" x2="236" y2="330" stroke="#fff" stroke-width="2"/><circle cx="236" cy="331" r="5" fill="#fff" stroke="#0c0c0e99" stroke-width="2"/>
+     <rect x="208" y="270" width="56" height="32" rx="7" fill="#0c0c0e9e" stroke="#fff" stroke-width="1.5"/>
+     <text x="236" y="291" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="900" font-size="14">Sill</text>
+     <text x="150" y="530" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-weight="600" font-size="12" data-k="mag">Dapur magma</text>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="paket">
+ <div class="in">
+  <h2 data-k="h2p">Pilih paket</h2>
+  <div class="pk" id="pk"></div>
+  <p class="note" data-k="pnote">Harga per video. Berlaku untuk pesanan mulai Desember 2026.</p>
+ </div>
+</section>
+
+<section class="band" id="akademik" style="border-top:1px solid var(--line)">
+ <div class="in aca">
+  <div>
+   <h2 data-k="h2u">Materi kuliah Anda, jadi visual yang langsung dipahami mahasiswa</h2>
+   <p class="lead2" data-k="ulead">Proses bumi yang sulit dijelaskan dengan kata-kata, kini bisa ditunjukkan. Anda pegang isinya, saya wujudkan visualnya.</p>
+   <ul id="aca"></ul>
+  </div>
+  <div class="box">
+   <h3 data-k="pk2">Paket Akademik</h3>
+   <div class="price" id="acap"></div>
+   <p data-k="pk2d" style="color:#cfc6bd;font-size:15px">Video 1–3 menit, siap tayang di layar kelas maupun ponsel mahasiswa.</p>
+   <div id="acar"></div>
+   <a class="cta" style="margin-top:6px;justify-content:center" href="https://instagram.com/elamentari" data-k="acta">Mulai dari materi Anda</a>
+  </div>
+ </div>
+</section>
+
+<section class="band sand">
+ <div class="in two">
+  <div>
+   <h2 data-k="h2a">Tambahan</h2>
+   <div class="add" id="add"></div>
+  </div>
+  <div>
+   <h2 data-k="h2t">Lama pengerjaan</h2>
+   <p class="meta" data-k="tnote">Dihitung dalam hari kerja sejak brief disetujui dan DP diterima.</p>
+   <div class="time" id="time"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in">
+  <h2 data-k="h2s">Cara memesan</h2>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band sand">
+ <div class="in two">
+  <div>
+   <h2 data-k="h2e">Topik yang sudah pernah dibuat</h2>
+   <div class="chips" id="chips"></div>
+   <div class="ig"><a class="cta" href="https://instagram.com/elamentari" data-k="seeig">Lihat semua video di Instagram</a><span class="meta">instagram.com/elamentari</span></div>
+  </div>
+  <div>
+   <h2 data-k="h2k">Ketentuan</h2>
+   <ul class="terms" id="terms"></ul>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <h2 style="color:var(--cream)" data-k="h2c">Siap pesan?</h2>
+  <p data-k="contact">Kirim DM ke Instagram <a href="https://instagram.com/elamentari">@elamentari</a> berisi topik, target penonton, dan paket yang kamu pilih.</p>
+  <p class="note" data-k="pay">Pembayaran: transfer bank atau e-wallet (Indonesia), PayPal atau Wise (luar negeri). Biaya transfer ditanggung pemesan.</p>
+ </div>
+</footer>
+
+<script>
+{
+const T={
+id:{h1:"Reels kebumian yang benar secara ilmiah",lead:"Video pendek geografi dan geologi untuk akun, sekolah, kampus, bimbel, atau brand kamu: hook di 3 detik pertama, visual AI yang dicek kebenarannya, dan label ilmiah dengan ejaan yang tepat.",f1:"MP4 siap unggah",f2:"hari kerja",f3:"revisi (Standard)",cta:"Pesan lewat DM @elamentari",see:"Lihat hasil karya",seeig:"Lihat semua video di Instagram",mag:"Dapur magma",h2p:"Pilih paket",pnote:"Harga per video. Berlaku untuk pesanan mulai Desember 2026.",h2a:"Tambahan",h2t:"Lama pengerjaan",tnote:"Dihitung dalam hari kerja sejak brief disetujui dan DP diterima.",h2s:"Cara memesan",h2e:"Topik yang sudah pernah dibuat",enote:"Contoh video bisa dilihat di Instagram @elamentari.",h2k:"Ketentuan",h2c:"Siap pesan?",contact:'Kirim DM ke Instagram <a href="https://instagram.com/elamentari">@elamentari</a> berisi topik, target penonton, dan paket yang kamu pilih.',pay:"Pembayaran: transfer bank atau e-wallet (Indonesia), PayPal atau Wise (luar negeri). Biaya transfer ditanggung pemesan.",pop:"Paling sering dipilih",h2u:"Materi kuliah Anda, jadi visual yang langsung dipahami mahasiswa",ulead:"Proses bumi yang sulit dijelaskan dengan kata-kata, kini bisa ditunjukkan. Anda pegang isinya, saya wujudkan visualnya.",pk2:"Paket Akademik",pk2d:"Video 1–3 menit, siap tayang di layar kelas maupun ponsel mahasiswa.",acta:"Mulai dari materi Anda",from:"mulai",per:"/ video",days:"hari",alt:"Contoh Reel: penampang dike dan sill dengan label"},
+en:{h1:"Earth science Reels that get the science right",lead:"Short geography and geology videos for your channel, school, university, tutoring brand or company: a hook in the first 3 seconds, AI visuals checked for accuracy, and science labels spelled correctly.",f1:"upload-ready MP4",f2:"working days",f3:"revisions (Standard)",cta:"Order via DM @elamentari",see:"See my work",seeig:"Watch all videos on Instagram",mag:"Magma chamber",h2p:"Choose a package",pnote:"Prices per video. Valid for orders from December 2026.",h2a:"Add-ons",h2t:"Turnaround",tnote:"Working days, counted from brief approval and deposit.",h2s:"How to order",h2e:"Topics already made",enote:"See finished videos on Instagram @elamentari.",h2k:"Terms",h2c:"Ready to order?",contact:'Send a DM on Instagram to <a href="https://instagram.com/elamentari">@elamentari</a> with your topic, audience and the package you want.',pay:"Payment: PayPal or Wise (international), bank transfer or e-wallet (Indonesia). Transfer fees are paid by the client.",pop:"Most popular",h2u:"Your lecture, turned into visuals students get instantly",ulead:"Earth processes that are hard to explain in words, now shown on screen. You own the content, I bring it to life.",pk2:"Academic package",pk2d:"1–3 minute videos, ready for the lecture hall and for students' phones.",acta:"Start with your material",from:"from",per:"/ video",days:"days",alt:"Sample Reel: labelled cross-section of a dike and a sill"}
+};
+const P=[
+{n:"Basic",usd:"$35",idr:"Rp250rb",from:0,hot:0,
+ id:{d:"Satu fenomena, satu klip, cepat dan jelas.",i:["Durasi 15–30 detik, format 9:16","1 klip visual AI (Gemini / Flow)","Hook teks + label ilmiah","Header dan logo brand kamu","Caption + hashtag","1× revisi"]},
+ en:{d:"One phenomenon, one clip, quick and clear.",i:["15–30 seconds, 9:16","1 AI visual clip (Gemini / Flow)","Hook text + science labels","Your brand header and logo","Caption + hashtags","1 revision"]}},
+{n:"Standard",usd:"$65",idr:"Rp450rb",from:0,hot:1,
+ id:{d:"Proses lengkap, dari riset sampai caption.",i:["Durasi 30–60 detik, format 9:16","Beberapa scene, alur sebab-akibat","Riset topik + naskah hook","Label lengkap dengan garis penunjuk","Caption edukatif + sumber","2× revisi"]},
+ en:{d:"The full process, from research to caption.",i:["30–60 seconds, 9:16","Several scenes, cause-and-effect story","Topic research + hook script","Full labels with leader lines","Educational caption + sources","2 revisions"]}},
+{n:"Premium 3D",usd:"$120",idr:"Rp900rb",from:1,hot:0,
+ id:{d:"Animasi 3D custom atau versi YouTube.",i:["Blok diagram / medan 3D dibuat khusus","Versi 9:16 dan 16:9","Video YouTube 1–3 menit","Semua isi paket Standard","Cocok untuk materi ajar dan museum","2× revisi"]},
+ en:{d:"Custom 3D animation or a YouTube cut.",i:["Custom 3D block diagram / terrain","Both 9:16 and 16:9 versions","1–3 minute YouTube video","Everything in Standard","Good for lessons and museums","2 revisions"]}}
+];
+const A=[
+{id:"Revisi tambahan",en:"Extra revision",usd:"+$8",idr:"+Rp50rb"},
+{id:"Versi 16:9 untuk YouTube",en:"16:9 YouTube version",usd:"+$15",idr:"+Rp100rb"},
+{id:"Kilat, selesai < 48 jam",en:"Rush, done in < 48 hours",usd:"+40%",idr:"+40%"},
+{id:"Hak pakai iklan berbayar",en:"Paid-ads usage rights",usd:"+50%",idr:"+50%"},
+{id:"Paket 4 video (sebulan)",en:"Bundle of 4 videos (monthly)",usd:"−10%",idr:"−10%"}
+];
+const U={
+id:{i:["Anda yang menentukan isi dan alurnya. Produksi baru dimulai setelah Anda setuju.","Setiap istilah dan proses dicek ke jurnal dan buku acuan, lengkap dengan daftar referensinya.","Label dwibahasa: Indonesia, Inggris, atau keduanya.","Tampil dengan logo kampus Anda.","Siap tayang di PPT, LMS, dan media sosial (16:9 + 9:16).","Ada versi tanpa teks, biar Anda yang bercerita di kelas.","Bebas dipakai di kelas, LMS, seminar, sampai konferensi.","3× revisi, termasuk koreksi substansi."],r:[["Ambil 6 video untuk satu semester","Hemat 15%"],["Seri 12 video untuk satu mata kuliah","Hemat 20%"],["Dibiayai hibah atau penelitian?","Faktur resmi tersedia"]],p:"Rp600rb"},
+en:{i:["You decide the content and the flow. Production starts only after you approve it.","Every term and process is checked against journals and textbooks, with the reference list included.","Bilingual labels: Indonesian, English, or both.","Shown with your university's logo.","Ready for slides, LMS and social media (16:9 + 9:16).","A text-free version, so you tell the story in class.","Use it freely in classes, LMS, seminars and conferences.","3 revisions, including content corrections."],r:[["Take 6 videos for one semester","Save 15%"],["12-video series for one course","Save 20%"],["Funded by a grant or research project?","Formal invoice available"]],p:"$90"}
+};
+const D=[{n:"Basic",d:3},{n:"Standard",d:5},{n:"Premium 3D",d:10}];
+const S={
+id:[["Brief","Topik, target penonton, gaya, dan logo."],["DP 50%","Pembayaran awal untuk mulai."],["Naskah","Hook dan alur disetujui dulu."],["Produksi","Visual, label, audio dirakit."],["Preview","Cek dan revisi sesuai paket."],["Pelunasan","File final MP4 + caption dikirim."]],
+en:[["Brief","Topic, audience, style and logo."],["50% deposit","Paid upfront to start."],["Script","Hook and story approved first."],["Production","Visuals, labels and audio built."],["Preview","Review and revise per package."],["Final payment","Final MP4 + caption delivered."]]
+};
+const C=["Dike vs sill","Everest still rising","Disappearing lake","Inverted relief","Lut yardangs","Obsequent river","Pingo","River capture","Salt glacier"];
+const K={
+id:["Visual dibuat dengan AI (Gemini / Google Flow), lalu dicek kebenaran ilmiahnya. Label dan teks ditambahkan manual agar ejaannya benar.","Musik hanya yang bebas royalti atau dari pemesan.","Revisi mencakup teks, label, timing, dan audio. Mengganti topik dihitung pesanan baru.","Hak pakai video berpindah ke pemesan setelah lunas. Untuk iklan berbayar, ambil tambahan hak pakai iklan.","Video boleh ditampilkan di portofolio ELA MENTARI, kecuali pemesan meminta tidak.","DP tidak dikembalikan setelah naskah disetujui."],
+en:["Visuals are made with AI (Gemini / Google Flow) and checked for scientific accuracy. Labels and text are added by hand so they are spelled right.","Music is royalty-free only, or supplied by the client.","Revisions cover text, labels, timing and audio. A new topic counts as a new order.","Usage rights pass to the client after full payment. For paid ads, add the ads usage rights option.","The video may appear in the ELA MENTARI portfolio unless the client asks otherwise.","The deposit is non-refundable once the script is approved."]
+};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+function render(L){
+ const t=T[L],cur=L==="id"?"idr":"usd";
+ document.documentElement.lang=L;
+ document.querySelectorAll("[data-k]").forEach(n=>{const v=t[n.dataset.k];if(v!=null)n.innerHTML=v});
+ document.querySelector(".phone").setAttribute("aria-label",t.alt);
+ $("l-id").setAttribute("aria-pressed",L==="id");$("l-en").setAttribute("aria-pressed",L==="en");
+ $("pk").innerHTML=P.map(p=>`<div class="card${p.hot?" hot":""}">${p.hot?`<span class="tag">${t.pop}</span>`:""}<h3>${p.n}</h3><div class="price">${p.from?`<small style="margin:0 6px 0 0">${t.from}</small>`:""}${p[cur]}<small>${t.per}</small></div><p class="meta">${p[L].d}</p><ul>${p[L].i.map(x=>`<li>${e(x)}</li>`).join("")}</ul></div>`).join("");
+ $("aca").innerHTML=U[L].i.map(x=>`<li>${x}</li>`).join("");
+ $("acap").innerHTML=`<small style="margin:0 6px 0 0">${t.from}</small>${U[L].p}<small>${t.per}</small>`;
+ $("acar").innerHTML=U[L].r.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+ $("add").innerHTML=A.map(a=>`<div><span>${a[L]}</span><b>${a[cur]}</b></div>`).join("");
+ $("time").innerHTML=D.map(d=>`<div class="bar"><b>${d.n}</b><div><span style="width:${d.d*10}%">${d.d===10?"7–10":d.d} ${t.days}</span></div></div>`).join("");
+ $("steps").innerHTML=S[L].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
+ $("chips").innerHTML=C.map(c=>`<span>${c}</span>`).join("");
+ $("terms").innerHTML=K[L].map(k=>`<li>${k}</li>`).join("");
+ try{localStorage.setItem("rc-lang",L)}catch(_){}
+}
+let L="id";try{L=localStorage.getItem("rc-lang")||"id"}catch(_){}
+$("l-id").addEventListener("click",()=>render("id"));
+$("l-en").addEventListener("click",()=>render("en"));
+render(L);
+}
+</script>
+</body>
+</html>
