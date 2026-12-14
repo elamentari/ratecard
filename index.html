@@ -471,7 +471,7 @@ render(L);
 <script>
 {
 // Web app URL from Google Apps Script (see SETUP-SHEET.md). Leave empty until connected.
-const API="";
+const API="https://script.google.com/macros/s/AKfycbzxtOK8PXhwvcicV_NfBEcn5qqiPN7v_pG1fzmch2u1iG1IULMzdoYWQjgUdVAzBuUm7g/exec";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(d){if(!API)throw new Error("noapi");const r=await fetch(API,{method:"POST",body:JSON.stringify(d)});return r.json()}
