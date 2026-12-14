@@ -152,7 +152,7 @@ function handle_(d) {
   try {
     const key = PropertiesService.getScriptProperties().getProperty('ADMIN_KEY') || ADMIN_KEY;
     if (!key || d.key !== key) { Utilities.sleep(800); return { ok: false, err: 'auth' }; }
-    if (d.action === 'ping') return { ok: true };
+    if (d.action === 'ping') return { ok: true, url: book_().getUrl(), sheet: book_().getName() };
     if (d.action === 'invoice') return invoice_(d);
     return { ok: false, err: 'bad' };
   } catch (err) {
@@ -183,7 +183,7 @@ function invoice_(d) {
     else sh.appendRow(row);
 
     if (name) client_(name, txt_(d.corg, 150), txt_(d.ccontact, 150), day_(d.date));
-    return { ok: true, tab: 'Invoice ' + cur, updated: at > 0 };
+    return { ok: true, tab: 'Invoice ' + cur, updated: at > 0, url: book_().getUrl(), sheet: book_().getName() };
   } finally {
     lock.releaseLock();
   }

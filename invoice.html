@@ -273,8 +273,8 @@ $("tosheet").addEventListener("click",async()=>{
  const items=c.rows.map(r=>`${r.q}× ${PK[r.it.pkg].n.id}${ex(r.it)?" ("+ex(r.it)+")":""}`).join("; ");
  b.disabled=true;st.textContent="Menyimpan ke Google Sheet…";
  try{const r=await jsonp({action:"invoice",key:P.skey,no:S.no,type:S.type,date:S.date,due:S.due,cname:S.cname,corg:S.corg,ccontact:S.ccontact,items,cur:cur.toUpperCase(),sub:c.sub,disc:c.dsum,total:c.total,billed:{quote:c.total,dp:c.dp,final:c.rest,full:c.total}[S.type],paid:S.type!=="quote"&&!!S.paid});
-  if(!r||!r.ok)throw new Error(r&&r.err||"fail");st.textContent=`Tersimpan di tab ${r.tab} (${r.updated?"diperbarui":"baris baru"}).`}
- catch(err){st.textContent=err.message==="auth"?"Kata sandi Sheet salah.":err.message==="timeout"||err.message==="network"?"Tidak ada balasan dari Google. Pastikan Apps Script sudah di-deploy versi terbaru.":"Gagal menyimpan ("+err.message+")."}
+  if(!r||!r.ok)throw new Error(r&&r.err||"fail");if(!r.tab)throw new Error("oldscript");st.textContent=`Tersimpan di tab ${r.tab} (${r.updated?"diperbarui":"baris baru"}) di file "${r.sheet||"Google Sheet"}". `;if(r.url){const a=document.createElement("a");a.href=r.url;a.textContent="Buka Sheet";a.target="_blank";a.rel="noopener";st.append(a)}}
+ catch(err){st.textContent=err.message==="auth"?"Kata sandi Sheet salah.":err.message==="timeout"||err.message==="network"?"Tidak ada balasan dari Apps Script (biasanya karena masih versi lama). Tempel Code.gs terbaru lalu Deploy → Manage deployments → New version.":err.message==="oldscript"?"Apps Script masih versi lama. Tempel Code.gs terbaru lalu Deploy → Manage deployments → New version.":"Gagal menyimpan ("+err.message+")."}
  b.disabled=false;
 });
 fill();
