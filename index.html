@@ -507,7 +507,7 @@ $("lform").addEventListener("submit",async e=>{
  e.preventDefault();const key=$("l_pw").value;if(!key)return;
  $("l_go").disabled=true;$("l_err").textContent="Memeriksa…";
  try{const r=await api({action:"login",key});if(!r.ok)throw new Error(r.err||"auth");ss.set("adm",key);dlg.close();route()}
- catch(err){$("l_err").textContent=err.message==="noapi"?"Google Sheet belum terhubung. Ikuti SETUP-SHEET.md di repo.":err.message==="auth"?"Kata sandi salah.":"Tidak bisa terhubung. Periksa internet lalu coba lagi."}
+ catch(err){$("l_err").textContent=err.message==="noapi"?"Google Sheet belum terhubung. Ikuti SETUP-SHEET.md di repo.":err.message==="auth"?"Kata sandi salah.":"Tidak bisa terhubung ("+err.message+"). Coba lagi."}
  $("l_go").disabled=false;
 });
 $("logout").addEventListener("click",()=>{ss.set("adm",null);leave()});
