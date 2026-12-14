@@ -22,11 +22,34 @@ const FMT = { IDR: '"Rp"#,##0', USD: '"$"#,##0.00' };
 
 /** Jalankan sekali dari editor: memberi izin dan menyiapkan semua tab. */
 function setup() {
+  PropertiesService.getScriptProperties().deleteProperty('SEP');
   invSheet_('IDR');
   invSheet_('USD');
-  clientSheet_();
+  const ss = book_(), old = ss.getSheetByName('Ringkasan');
+  if (old) ss.deleteSheet(old);            // dibuat ulang dengan rumus yang benar
   summarySheet_();
-  Logger.log('Sheet siap: ' + book_().getUrl());
+  const kl = clientSheet_();
+  for (let r = 2; r <= kl.getLastRow(); r++) clientFormulas_(kl, r);
+  Logger.log('Sheet siap: ' + ss.getUrl() + ' (pemisah rumus "' + sep_() + '")');
+}
+
+// Pemisah argumen rumus mengikuti format Sheet: "," (mis. Inggris) atau ";" (mis. Indonesia).
+function sep_() {
+  const props = PropertiesService.getScriptProperties();
+  let v = props.getProperty('SEP');
+  if (v) return v;
+  const ss = book_(), t = ss.insertSheet('_tes_rumus');
+  t.getRange('A1').setFormula('=IF(TRUE,1,2)');
+  SpreadsheetApp.flush();
+  v = t.getRange('A1').getDisplayValue() === '1' ? ',' : ';';
+  ss.deleteSheet(t);
+  props.setProperty('SEP', v);
+  return v;
+}
+
+// Semua koma di rumus di file ini adalah pemisah argumen.
+function fx_(f) {
+  return f.replace(/,/g, sep_());
 }
 
 function book_() {
@@ -87,12 +110,12 @@ function summarySheet_() {
   sh.getRange('A1:B1').setValues([['Tahun', new Date().getFullYear()]]);
   sh.getRange('A3:C3').setValues([['', 'Rupiah (IDR)', 'Dolar (USD)']]);
   sh.getRange('A4:A8').setValues([['Uang diterima (semua)'], ['Belum dibayar'], ['Uang diterima tahun ini'], ['Jumlah invoice'], ['Jumlah klien']]);
-  sh.getRange('B4').setFormula('=' + sum('IDR', PAID));
-  sh.getRange('C4').setFormula('=' + sum('USD', PAID));
-  sh.getRange('B5').setFormula('=' + sum('IDR', UNPAID));
-  sh.getRange('C5').setFormula('=' + sum('USD', UNPAID));
-  sh.getRange('B6').setFormula('=' + sum('IDR', PAID, yr('IDR')));
-  sh.getRange('C6').setFormula('=' + sum('USD', PAID, yr('USD')));
+  sh.getRange('B4').setFormula(fx_('=' + sum('IDR', PAID)));
+  sh.getRange('C4').setFormula(fx_('=' + sum('USD', PAID)));
+  sh.getRange('B5').setFormula(fx_('=' + sum('IDR', UNPAID)));
+  sh.getRange('C5').setFormula(fx_('=' + sum('USD', UNPAID)));
+  sh.getRange('B6').setFormula(fx_('=' + sum('IDR', PAID, yr('IDR'))));
+  sh.getRange('C6').setFormula(fx_('=' + sum('USD', PAID, yr('USD'))));
   sh.getRange('B7').setFormula("=COUNTA('Invoice IDR'!$B$2:$B)");
   sh.getRange('C7').setFormula("=COUNTA('Invoice USD'!$B$2:$B)");
   sh.getRange('B8').setFormula('=COUNTA(Klien!$A$2:$A)');
@@ -101,8 +124,8 @@ function summarySheet_() {
     const row = 10 + m;
     sh.getRange(row, 1).setValue(MONTHS[m - 1]);
     ['IDR', 'USD'].forEach(function (cur, i) {
-      sh.getRange(row, 2 + i).setFormula('=' + sum(cur, PAID,
-        ",'Invoice " + cur + "'!$D:$D,\">=\"&DATE($B$1," + m + ",1),'Invoice " + cur + "'!$D:$D,\"<\"&DATE($B$1," + (m + 1) + ",1)"));
+      sh.getRange(row, 2 + i).setFormula(fx_('=' + sum(cur, PAID,
+        ",'Invoice " + cur + "'!$D:$D,\">=\"&DATE($B$1," + m + ",1),'Invoice " + cur + "'!$D:$D,\"<\"&DATE($B$1," + (m + 1) + ",1)")));
     });
   }
   sh.getRange('B4:B6').setNumberFormat(FMT.IDR); sh.getRange('C4:C6').setNumberFormat(FMT.USD);
@@ -204,9 +227,13 @@ function client_(name, org, contact, date) {
     return;
   }
   const r = last + 1;
-  const f = function (cur, status) {
-    return "=SUMIFS('Invoice " + cur + "'!$M:$M,'Invoice " + cur + "'!$F:$F,$A" + r + ",'Invoice " + cur + "'!$N:$N,\"" + status + '")';
-  };
   sh.getRange(r, 1, 1, 9).setValues([[name, org, contact, date, date, '', '', '', '']]);
+  clientFormulas_(sh, r);
+}
+
+function clientFormulas_(sh, r) {
+  const f = function (cur, status) {
+    return fx_("=SUMIFS('Invoice " + cur + "'!$M:$M,'Invoice " + cur + "'!$F:$F,$A" + r + ",'Invoice " + cur + "'!$N:$N,\"" + status + '")');
+  };
   sh.getRange(r, 6, 1, 4).setFormulas([[f('IDR', PAID), f('USD', PAID), f('IDR', UNPAID), f('USD', UNPAID)]]);
 }
