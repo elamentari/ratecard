@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kalkulator invoice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ebe0,#1f1b1c);--ink:light-dark(#353031,#f3ede6);--mute:light-dark(#6e6667,#b3aaa6);--panel:light-dark(#fff9f1,#2a2526);--line:light-dark(#e4dbd0,#463f40);--char:#353031;--cream:#fff9f1;--amb:#ffb347}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-stretch:125%;margin:0;line-height:1.1}
+.bar{background:var(--char);color:var(--cream);padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.bar h1{font-size:20px}
+.bar div{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input,textarea{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--cream);background:none;color:var(--cream);font-weight:600;cursor:pointer}
+.btn.pri{background:var(--amb);border-color:var(--amb);color:var(--char)}
+.seg{display:flex;background:#ffffff1a;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--cream);min-height:38px;padding:0 12px;border-radius:8px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cream);color:var(--char)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;padding:24px max(3vw,16px);max-width:1400px;margin:0 auto;align-items:start}
+form{display:grid;gap:16px}
+fieldset{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px;margin:0;display:grid;gap:12px}
+legend{font-weight:700;padding:0 6px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fff,#1f1b1c);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;background:light-dark(#fff,#1f1b1c)}
+.chk{display:flex;flex-wrap:wrap;gap:6px 16px}
+.chk label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:36px}
+.chk input{width:20px;min-height:20px;height:20px;accent-color:#353031}
+.ihead{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.rm{min-height:36px;border:1px solid var(--line);background:none;border-radius:8px;padding:0 10px;cursor:pointer;color:var(--mute)}
+.add{min-height:44px;border:2px dashed var(--line);background:none;border-radius:10px;font-weight:600;cursor:pointer;color:var(--ink)}
+.hint{font-size:13px;color:var(--mute);margin:0}
+/* paper */
+#paper{background:#fff;color:#353031;border-radius:6px;box-shadow:0 10px 40px #0002;padding:clamp(20px,4vw,48px);display:grid;gap:26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pill{display:flex;justify-content:space-between;gap:12px;background:#fff9f1;border:1px solid #efe4d6;border-radius:999px;padding:8px 20px;font-family:Archivo,sans-serif;font-stretch:125%;font-size:13px}
+.pill b{font-weight:700}
+.top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.doc h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+.doc p,.meta p{margin:2px 0;font-size:14px;color:#6e6667}
+.meta{text-align:right}
+.meta b{color:#353031}
+.parties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.parties h3{font-size:13px;color:#6e6667;font-weight:600;margin:0 0 4px}
+.parties p{margin:0;white-space:pre-line}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:#6e6667;border-bottom:2px solid #353031;padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid #eee5da;vertical-align:top}
+td small{display:block;color:#6e6667;font-size:13px}
+.r{text-align:right;white-space:nowrap}
+.disc td{color:#6e6667}
+.tot{display:grid;justify-content:end}
+.tot div{display:flex;justify-content:space-between;gap:40px;padding:6px 0;min-width:280px;font-size:15px}
+.tot .big{background:#ffb347;border-radius:8px;padding:12px 14px;margin-top:6px;font-weight:800;font-size:18px}
+.tot .big span:last-child{font-family:Archivo,sans-serif;font-stretch:125%}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;font-size:14px}
+.foot h3{font-size:13px;color:#6e6667;font-weight:600;margin:0 0 4px}
+.foot p{margin:0;white-space:pre-line}
+.sign{text-align:center;align-self:end}
+.sign .ln{border-top:1px solid #353031;margin-top:56px;padding-top:6px;font-weight:600}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.parties,.foot{grid-template-columns:minmax(0,1fr)}.meta{text-align:left}.tot{justify-content:stretch}.tot div{min-width:0}}
+@media print{
+ @page{size:A4;margin:12mm}
+ .no-print{display:none!important}
+ body{background:#fff}
+ .wrap{display:block;padding:0;max-width:none}
+ #paper{box-shadow:none;border-radius:0;padding:0}
+ .tw{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="bar no-print">
+ <h1>Kalkulator &amp; invoice</h1>
+ <div>
+  <div class="seg" role="group" aria-label="Bahasa invoice"><button id="lg-id">ID</button><button id="lg-en">EN</button></div>
+  <div class="seg" role="group" aria-label="Mata uang"><button id="cu-idr">Rp</button><button id="cu-usd">$</button></div>
+  <button class="btn" id="new" type="button">Invoice baru</button>
+  <button class="btn pri" id="print" type="button">Cetak / simpan PDF</button>
+ </div>
+</div>
+
+<div class="wrap">
+ <form id="f" class="no-print" autocomplete="off">
+  <fieldset>
+   <legend>Dokumen</legend>
+   <label>Jenis
+    <select id="type">
+     <option value="quote">Penawaran harga</option>
+     <option value="dp">Invoice DP 50%</option>
+     <option value="final">Invoice pelunasan 50%</option>
+     <option value="full">Invoice lunas 100%</option>
+    </select></label>
+   <div class="g2">
+    <label>Nomor<input id="no"></label>
+    <label>Tanggal<input id="date" type="date"></label>
+   </div>
+   <label>Jatuh tempo<input id="due" type="date"></label>
+  </fieldset>
+
+  <fieldset>
+   <legend>Klien</legend>
+   <label>Nama<input id="cname" placeholder="Nama klien"></label>
+   <label>Instansi / akun<input id="corg" placeholder="Kampus, sekolah, brand, atau akun"></label>
+   <label>Kontak<input id="ccontact" placeholder="Instagram, email, atau nomor"></label>
+  </fieldset>
+
+  <fieldset>
+   <legend>Pesanan</legend>
+   <div id="items" style="display:grid;gap:12px"></div>
+   <button class="add" id="addItem" type="button">+ Tambah item</button>
+   <p class="hint">Diskon otomatis: 4+ video −10% (Basic, Standard, Premium). Paket Akademik: 6+ video −15%, 12+ video −20%.</p>
+   <label>Diskon tambahan (%)<input id="disc" type="number" min="0" max="100" step="1" inputmode="decimal"></label>
+  </fieldset>
+
+  <fieldset>
+   <legend>Penjual (tersimpan di perangkat ini)</legend>
+   <div class="g2">
+    <label>Nama<input id="sname"></label>
+    <label>Instagram<input id="sig"></label>
+   </div>
+   <label>Info pembayaran<textarea id="pay" placeholder="Nama bank, nomor rekening, atas nama&#10;PayPal / Wise untuk klien luar negeri"></textarea></label>
+   <label>Penanda tangan<input id="sign" placeholder="Nama di bawah tanda tangan"></label>
+  </fieldset>
+
+  <fieldset>
+   <legend>Catatan di invoice</legend>
+   <textarea id="note" placeholder="Kosongkan untuk memakai ketentuan standar"></textarea>
+  </fieldset>
+ </form>
+
+ <section id="paper" aria-label="Pratinjau invoice"></section>
+</div>
+
+<script>
+{
+const PK={
+ basic:{n:{id:"Basic",en:"Basic"},d:{id:"Reel 15–30 detik, 1 klip, 1× revisi",en:"15–30 s Reel, 1 clip, 1 revision"},idr:250000,usd:35},
+ standard:{n:{id:"Standard",en:"Standard"},d:{id:"Reel 30–60 detik, multi-scene, riset & caption, 2× revisi",en:"30–60 s Reel, multi-scene, research & caption, 2 revisions"},idr:450000,usd:65},
+ premium:{n:{id:"Premium 3D",en:"Premium 3D"},d:{id:"Animasi 3D custom / versi YouTube, 9:16 + 16:9, 2× revisi",en:"Custom 3D / YouTube cut, 9:16 + 16:9, 2 revisions"},idr:900000,usd:120},
+ akademik:{n:{id:"Paket Akademik",en:"Academic package"},d:{id:"Video 1–3 menit, 16:9 + 9:16, referensi, label dwibahasa, 3× revisi",en:"1–3 min video, 16:9 + 9:16, references, bilingual labels, 3 revisions"},idr:600000,usd:90}
+};
+const AD={rev:{idr:50000,usd:8},wide:{idr:100000,usd:15},rush:.4,ads:.5};
+const T={
+ id:{quote:"Penawaran",dp:"Invoice",final:"Invoice",full:"Invoice",sub:{quote:"Penawaran harga",dp:"Tagihan DP 50%",final:"Tagihan pelunasan",full:"Tagihan lunas"},no:"Nomor",date:"Tanggal",due:"Jatuh tempo",valid:"Berlaku sampai",to:"Kepada",from:"Dari",item:"Item",qty:"Jml",unit:"Harga / video",amt:"Jumlah",rush:"Kilat < 48 jam +40%",ads:"Hak pakai iklan +50%",rev:n=>`${n}× revisi tambahan`,wide:"Versi 16:9",bundle:(p,r)=>`Diskon ${p} (−${r}%)`,b4:"paket 4+ video",b6:"paket semester",b12:"seri 12 video",extra:r=>`Diskon tambahan (−${r}%)`,subt:"Subtotal",disc:"Total diskon",total:"Total",dpPay:"DP 50%",rest:"Pelunasan 50%",dpRecv:"DP diterima",pay:{quote:"Estimasi total",dp:"Dibayar sekarang (DP 50%)",final:"Sisa yang harus dibayar",full:"Jumlah yang harus dibayar"},payTo:"Pembayaran",notes:"Ketentuan",regards:"Hormat saya",
+  note:"DP 50% dibayar sebelum produksi dimulai. Pelunasan dibayar sebelum file final dikirim.\nBiaya transfer ditanggung pemesan.\nDP tidak dikembalikan setelah naskah disetujui.\nHak pakai video berpindah ke pemesan setelah lunas."},
+ en:{quote:"Quotation",dp:"Invoice",final:"Invoice",full:"Invoice",sub:{quote:"Price quotation",dp:"50% deposit",final:"Final payment",full:"Payment in full"},no:"Number",date:"Date",due:"Due date",valid:"Valid until",to:"Bill to",from:"From",item:"Item",qty:"Qty",unit:"Price / video",amt:"Amount",rush:"Rush < 48 h +40%",ads:"Paid-ads rights +50%",rev:n=>`${n} extra revision${n>1?"s":""}`,wide:"16:9 version",bundle:(p,r)=>`${p} discount (−${r}%)`,b4:"4+ video bundle",b6:"Semester pack",b12:"12-video series",extra:r=>`Additional discount (−${r}%)`,subt:"Subtotal",disc:"Total discount",total:"Total",dpPay:"50% deposit",rest:"50% final payment",dpRecv:"Deposit received",pay:{quote:"Estimated total",dp:"Due now (50% deposit)",final:"Balance due",full:"Amount due"},payTo:"Payment details",notes:"Terms",regards:"Sincerely",
+  note:"A 50% deposit is paid before production starts. The balance is paid before the final files are delivered.\nTransfer fees are paid by the client.\nThe deposit is non-refundable once the script is approved.\nUsage rights pass to the client after full payment."}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return iso(new Date(y,m-1,d+n))};
+const fresh=()=>{const t=iso(new Date());return{type:"dp",no:`INV-${t.replace(/-/g,"")}-01`,date:t,due:addDays(t,7),cname:"",corg:"",ccontact:"",items:[{pkg:"standard",qty:1,price:null,rush:false,ads:false,rev:0,wide:false}],disc:0,note:""}};
+let S,P,lang="id",cur="idr";
+try{S=JSON.parse(localStorage.getItem("inv-doc"))}catch(_){}
+try{P=JSON.parse(localStorage.getItem("inv-seller"))}catch(_){}
+try{lang=localStorage.getItem("inv-lang")||"id";cur=localStorage.getItem("inv-cur")||"idr"}catch(_){}
+S=S&&S.items?S:fresh();
+P=P||{sname:"ELA MENTARI",sig:"@elamentari",pay:"",sign:""};
+const save=()=>{try{localStorage.setItem("inv-doc",JSON.stringify(S));localStorage.setItem("inv-seller",JSON.stringify(P));localStorage.setItem("inv-lang",lang);localStorage.setItem("inv-cur",cur)}catch(_){}};
+const money=v=>cur==="idr"?"Rp"+Math.round(v).toLocaleString("id-ID"):"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fdate=s=>{if(!s)return"—";const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
+const unitOf=it=>it.price!=null&&it.price!==""?Number(it.price)||0:PK[it.pkg][cur];
+function bundle(it){const q=Number(it.qty)||0,t=T[lang];if(it.pkg==="akademik"){if(q>=12)return[20,t.b12];if(q>=6)return[15,t.b6];return[0]}return q>=4?[10,t.b4]:[0]}
+function calc(){
+ const rows=[],discs=[];let sub=0;
+ for(const it of S.items){
+  const q=Math.max(0,Number(it.qty)||0),u=unitOf(it),pct=(it.rush?AD.rush:0)+(it.ads?AD.ads:0),rev=Math.max(0,Number(it.rev)||0);
+  const eff=u*(1+pct)+rev*AD.rev[cur]+(it.wide?AD.wide[cur]:0),amt=eff*q;sub+=amt;
+  rows.push({it,q,eff,amt});
+  const[r,name]=bundle(it);if(r)discs.push({label:T[lang].bundle(name,r)+" · "+PK[it.pkg].n[lang],v:u*q*r/100});
+ }
+ const after=sub-discs.reduce((a,d)=>a+d.v,0),xr=Math.min(100,Math.max(0,Number(S.disc)||0));
+ if(xr)discs.push({label:T[lang].extra(xr),v:after*xr/100});
+ const dsum=discs.reduce((a,d)=>a+d.v,0),total=Math.max(0,sub-dsum);
+ const r2=v=>cur==="idr"?Math.round(v):Math.round(v*100)/100;
+ const dp=r2(total/2);return{rows,discs,sub,dsum,total:r2(total),dp,rest:r2(total)-dp};
+}
+function itemsUI(){
+ $("items").innerHTML=S.items.map((it,i)=>`<div class="item">
+  <div class="ihead"><span>Item ${i+1}</span>${S.items.length>1?`<button type="button" class="rm" data-rm="${i}">Hapus</button>`:""}</div>
+  <label>Paket<select data-i="${i}" data-f="pkg">${Object.keys(PK).map(k=>`<option value="${k}"${k===it.pkg?" selected":""}>${PK[k].n.id} · ${money(PK[k][cur])}</option>`).join("")}</select></label>
+  <div class="g2">
+   <label>Jumlah video<input type="number" min="1" step="1" inputmode="numeric" data-i="${i}" data-f="qty" value="${esc(it.qty)}"></label>
+   <label>Harga / video<input type="number" min="0" step="any" inputmode="decimal" data-i="${i}" data-f="price" value="${it.price==null?"":esc(it.price)}" placeholder="${PK[it.pkg][cur]}"></label>
+  </div>
+  <div class="chk">
+   <label><input type="checkbox" data-i="${i}" data-f="rush"${it.rush?" checked":""}>Kilat +40%</label>
+   <label><input type="checkbox" data-i="${i}" data-f="ads"${it.ads?" checked":""}>Hak iklan +50%</label>
+   <label><input type="checkbox" data-i="${i}" data-f="wide"${it.wide?" checked":""}>Versi 16:9 +${money(AD.wide[cur])}</label>
+  </div>
+  <label>Revisi tambahan per video (${money(AD.rev[cur])} / revisi)<input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-f="rev" value="${esc(it.rev)}"></label>
+ </div>`).join("");
+}
+function paper(){
+ const t=T[lang],c=calc(),ty=S.type;
+ const extras=it=>[it.rush&&t.rush,it.ads&&t.ads,Number(it.rev)>0&&t.rev(Number(it.rev)),it.wide&&t.wide].filter(Boolean).join(" · ");
+ const due={quote:c.total,dp:c.dp,final:c.rest,full:c.total}[ty];
+ const client=[S.cname,S.corg,S.ccontact].filter(Boolean).map(esc).join("\n")||"—";
+ const seller=[P.sname,P.sig].filter(Boolean).map(esc).join("\n");
+ $("paper").innerHTML=`
+ <div class="pill"><b>${esc(P.sname||"ELA MENTARI")}</b><span>earth</span><span>science</span></div>
+ <div class="top">
+  <div class="doc"><h2>${t[ty]}</h2><p>${t.sub[ty]}</p></div>
+  <div class="meta"><p>${t.no} <b>${esc(S.no)}</b></p><p>${t.date} <b>${fdate(S.date)}</b></p><p>${ty==="quote"?t.valid:t.due} <b>${fdate(S.due)}</b></p></div>
+ </div>
+ <div class="parties"><div><h3>${t.to}</h3><p>${client}</p></div><div><h3>${t.from}</h3><p>${seller}</p></div></div>
+ <div class="tw"><table>
+  <thead><tr><th>${t.item}</th><th class="r">${t.qty}</th><th class="r">${t.unit}</th><th class="r">${t.amt}</th></tr></thead>
+  <tbody>${c.rows.map(r=>`<tr><td><b>${esc(PK[r.it.pkg].n[lang])}</b><small>${esc(PK[r.it.pkg].d[lang])}</small>${extras(r.it)?`<small>+ ${esc(extras(r.it))}</small>`:""}</td><td class="r">${r.q}</td><td class="r">${money(r.eff)}</td><td class="r">${money(r.amt)}</td></tr>`).join("")}
+  ${c.discs.map(d=>`<tr class="disc"><td colspan="3">${esc(d.label)}</td><td class="r">−${money(d.v)}</td></tr>`).join("")}</tbody>
+ </table></div>
+ <div class="tot">
+  <div><span>${t.subt}</span><span>${money(c.sub)}</span></div>
+  ${c.dsum?`<div><span>${t.disc}</span><span>−${money(c.dsum)}</span></div>`:""}
+  <div><b>${t.total}</b><b>${money(c.total)}</b></div>
+  ${ty==="quote"?`<div><span>${t.dpPay}</span><span>${money(c.dp)}</span></div><div><span>${t.rest}</span><span>${money(c.rest)}</span></div>`:""}
+  ${ty==="final"?`<div><span>${t.dpRecv}</span><span>−${money(c.dp)}</span></div>`:""}
+  <div class="big"><span>${t.pay[ty]}</span><span>${money(due)}</span></div>
+ </div>
+ <div class="foot">
+  <div>${P.pay?`<h3>${t.payTo}</h3><p>${esc(P.pay)}</p><br>`:""}<h3>${t.notes}</h3><p>${esc(S.note||t.note)}</p></div>
+  <div class="sign"><p>${t.regards},</p><div class="ln">${esc(P.sign||P.sname||"")}</div></div>
+ </div>`;
+}
+const F=["type","no","date","due","cname","corg","ccontact","disc","note"],PF=["sname","sig","pay","sign"];
+function fill(){F.forEach(k=>$(k).value=S[k]??"");PF.forEach(k=>$(k).value=P[k]??"");
+ $("lg-id").setAttribute("aria-pressed",lang==="id");$("lg-en").setAttribute("aria-pressed",lang==="en");
+ $("cu-idr").setAttribute("aria-pressed",cur==="idr");$("cu-usd").setAttribute("aria-pressed",cur==="usd");itemsUI();paper()}
+F.forEach(k=>$(k).addEventListener("input",()=>{S[k]=$(k).value;paper();save()}));
+PF.forEach(k=>$(k).addEventListener("input",()=>{P[k]=$(k).value;paper();save()}));
+$("items").addEventListener("input",e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null)return;const it=S.items[i];
+ if(el.type==="checkbox")it[f]=el.checked;else if(f==="price")it.price=el.value===""?null:el.value;else it[f]=el.value;
+ if(f==="pkg"){it.price=null;itemsUI()}paper();save()});
+$("items").addEventListener("click",e=>{const i=e.target.dataset.rm;if(i==null)return;S.items.splice(Number(i),1);itemsUI();paper();save()});
+$("addItem").addEventListener("click",()=>{S.items.push({pkg:"standard",qty:1,price:null,rush:false,ads:false,rev:0,wide:false});itemsUI();paper();save()});
+const setLang=l=>{lang=l;fill();save()},setCur=c=>{if(c===cur)return;cur=c;S.items.forEach(it=>it.price=null);fill();save()};
+$("lg-id").addEventListener("click",()=>setLang("id"));$("lg-en").addEventListener("click",()=>setLang("en"));
+$("cu-idr").addEventListener("click",()=>setCur("idr"));$("cu-usd").addEventListener("click",()=>setCur("usd"));
+$("new").addEventListener("click",()=>{S=fresh();fill();save()});
+$("print").addEventListener("click",()=>{const old=document.title;document.title=[S.no,S.cname].filter(Boolean).join(" - ")||"invoice";try{window.print()}catch(_){}setTimeout(()=>document.title=old,1000)});
+fill();
+}
+</script>
+</body>
+</html>

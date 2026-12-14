@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commission rate card</title>
-<meta name="claude:search" content="A commission rate card for custom Earth Science Reels and YouTube videos: three packages with prices, an academic package for lecturers and professors, add-ons, the ordering process, example topics and terms. It has an order form for clients and a password-protected admin area for invoices. Buttons link to the Instagram account to see finished videos. It switches between Indonesian with rupiah prices and English with dollar prices. A charcoal header shows a phone with a labelled geological cross-section of a dike and a sill. Also called a price list or pricing page.">
+<meta name="claude:search" content="A commission rate card for custom Earth Science Reels and YouTube videos: three packages with prices, an academic package for lecturers and professors, add-ons, the ordering process, example topics and terms. It has an order form for clients. Buttons link to the Instagram account to see finished videos. It switches between Indonesian with rupiah prices and English with dollar prices. A charcoal header shows a phone with a labelled geological cross-section of a dike and a sill. Also called a price list or pricing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600;125,700;125,800&family=Inter:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -82,87 +82,13 @@ input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;pad
 textarea{min-height:88px;resize:vertical}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amb);outline-offset:1px}
 input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:#353031}
-.ofm,#admin form,dialog form{display:grid;gap:14px}
-.ofm label,#admin label,dialog label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.ofm{display:grid;gap:14px}
+.ofm label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #o_msg{margin:0;font-weight:600}
 #o_msg.ok{color:light-dark(#2d6a3e,#8fd3a2)}#o_msg.err{color:light-dark(#b3261e,#ff9b8f)}
-.adm{display:inline-flex;align-items:center;gap:6px;color:#b9afa8!important;font-weight:500!important;font-size:14px;text-decoration:none;min-height:44px}
-.adm:hover{color:var(--cream)!important}
 .frow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px;border-top:1px solid #ffffff1f;padding-top:8px}
-dialog{border:0;border-radius:18px;padding:28px;width:min(400px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 30px 80px #0006}
-dialog::backdrop{background:#353031b3}
-dialog h3{margin:0 0 4px}
-.dact{display:flex;gap:10px;justify-content:flex-end}
-.btn2{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-#l_err{margin:0;color:light-dark(#b3261e,#ff9b8f);font-size:14px;min-height:1.2em}
-/* admin */
-#admin{min-height:100vh;background:var(--sand)}
-.abar{background:var(--char);color:var(--cream);padding:12px max(3vw,16px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
-.abar>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.abrand{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:700;font-size:15px;background:var(--cream);color:var(--char);border-radius:999px;padding:8px 18px}
-.abrand span{font-weight:400;margin-left:14px}
-.seg{display:flex;background:#ffffff1a;border-radius:10px;padding:3px}
-.seg button{border:0;background:none;color:var(--cream);min-height:38px;padding:0 12px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--cream);color:var(--char)}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--cream);background:none;color:var(--cream);font:inherit;font-weight:600;cursor:pointer}
-.btn.pri{background:var(--amb);border-color:var(--amb);color:var(--char)}
-.apad{padding:24px max(3vw,16px);max-width:1400px;margin:0 auto}
-.ahead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-#admin h2{margin:0;font-size:26px}
-.hint{font-size:13px;color:var(--mute);margin:0}
-.olist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
-.ocard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
-.ocard h3{font-size:18px;margin:0}
-.ocard p{margin:0;font-size:15px}
-.ocard .st{justify-self:start;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--amb);color:var(--char)}
-.ocard .st.done{background:var(--line);color:var(--ink)}
-.itools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px max(3vw,16px);background:#353031;position:sticky;top:68px;z-index:4}
-.wrap{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;padding:24px max(3vw,16px);max-width:1400px;margin:0 auto;align-items:start}
-#admin fieldset{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:16px;margin:0;display:grid;gap:12px}
-#admin legend{font-weight:700;padding:0 6px;color:var(--ink)}
-.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;background:var(--card)}
-.chk{display:flex;flex-wrap:wrap;gap:6px 16px}
-#admin .chk label{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;min-height:36px}
-.ihead{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.rm{min-height:36px;border:1px solid var(--line);background:none;border-radius:8px;padding:0 10px;cursor:pointer;color:var(--mute);font:inherit}
-.addi{min-height:44px;border:2px dashed var(--line);background:none;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
-#paper{background:#fff;color:#353031;border-radius:6px;box-shadow:0 10px 40px #0002;padding:clamp(20px,4vw,48px);display:grid;gap:26px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-#paper .pill{display:flex;justify-content:space-between;gap:12px;background:#fff9f1;border:1px solid #efe4d6;border-radius:999px;padding:8px 20px;font-family:Archivo,sans-serif;font-stretch:125%;font-size:13px}
-#paper .pill b{font-weight:700}
-#paper .top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#paper .doc h2{font-size:clamp(28px,4vw,40px);font-weight:800;color:#353031;margin:0}
-#paper .doc p,#paper .pm p{margin:2px 0;font-size:14px;color:#6e6667}
-#paper .pm{text-align:right;margin-left:auto}
-#paper .pm b{color:#353031}
-#paper .parties{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-#paper h3{font-size:13px;color:#6e6667;font-weight:600;margin:0 0 4px;font-family:Inter,sans-serif}
-#paper .parties p,#paper .foot p{margin:0;white-space:pre-line}
-#paper .tw{overflow-x:auto}
-#paper table{width:100%;border-collapse:collapse;font-size:14px}
-#paper th{text-align:left;font-weight:600;color:#6e6667;border-bottom:2px solid #353031;padding:8px 6px}
-#paper td{padding:10px 6px;border-bottom:1px solid #eee5da;vertical-align:top}
-#paper td small{display:block;color:#6e6667;font-size:13px}
-#paper .r{text-align:right;white-space:nowrap}
-#paper .disc td{color:#6e6667}
-#paper .tot{display:grid;justify-content:end}
-#paper .tot div{display:flex;justify-content:space-between;gap:40px;padding:6px 0;min-width:280px;font-size:15px}
-#paper .tot .big{background:#ffb347;border-radius:8px;padding:12px 14px;margin-top:6px;font-weight:800;font-size:18px}
-#paper .tot .big span:last-child{font-family:Archivo,sans-serif;font-stretch:125%}
-#paper .foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;font-size:14px}
-#paper .sign{text-align:center;align-self:end}
-#paper .ln{border-top:1px solid #353031;margin-top:56px;padding-top:6px;font-weight:600}
-@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}.itools{position:static}}
-@media(max-width:560px){#paper .parties,#paper .foot,.g2{grid-template-columns:minmax(0,1fr)}#paper .pm{text-align:left}#paper .tot{justify-content:stretch}#paper .tot div{min-width:0}}
-@media print{
- @page{size:A4;margin:12mm}
- #site,.no-print,dialog{display:none!important}
- body,#admin{background:#fff}
- #admin .wrap{display:block;padding:0;max-width:none}
- #paper{box-shadow:none;border-radius:0;padding:0}
- #paper .tw{overflow:visible}
-}
 </style>
 </head>
 <body>
@@ -315,92 +241,9 @@ dialog h3{margin:0 0 4px}
   <h2 style="color:var(--cream)" data-k="h2c">Siap pesan?</h2>
   <p data-k="contact">Kirim DM ke Instagram <a href="https://instagram.com/elamentari">@elamentari</a> berisi topik, target penonton, dan paket yang kamu pilih.</p>
   <p class="note" data-k="pay">Pembayaran: transfer bank atau e-wallet (Indonesia), PayPal atau Wise (luar negeri). Biaya transfer ditanggung pemesan.</p>
-  <div class="frow"><span class="note" style="margin:0">© 2026 ELA MENTARI</span><a href="#admin" class="adm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Admin</a></div>
+  <div class="frow"><span class="note" style="margin:0">© 2026 ELA MENTARI</span></div>
  </div>
 </footer>
-</div>
-
-<dialog id="login">
- <form id="lform">
-  <h3>Masuk admin</h3>
-  <p class="hint">Area ini hanya untuk pengelola ELA MENTARI.</p>
-  <label>Kata sandi<input id="l_pw" type="password" autocomplete="current-password"></label>
-  <p id="l_err" role="alert"></p>
-  <div class="dact"><button type="button" class="btn2" id="l_cancel">Batal</button><button type="submit" class="cta" id="l_go" style="margin:0">Masuk</button></div>
- </form>
-</dialog>
-
-<div id="admin" hidden>
- <div class="abar no-print">
-  <div class="abrand">ELA MENTARI <span>admin</span></div>
-  <div>
-   <div class="seg" role="group" aria-label="Menu"><button id="tab-o" aria-pressed="true">Pesanan masuk</button><button id="tab-i" aria-pressed="false">Invoice</button></div>
-   <button class="btn" id="logout" type="button">Keluar</button>
-  </div>
- </div>
-
- <section id="v-o" class="apad no-print">
-  <div class="ahead"><h2>Pesanan masuk</h2><button class="btn2" id="reload" type="button">Muat ulang</button></div>
-  <p class="hint" id="ostat"></p>
-  <div class="olist" id="olist"></div>
- </section>
-
- <section id="v-i" hidden>
-  <div class="itools no-print">
-   <div class="seg" role="group" aria-label="Bahasa invoice"><button id="lg-id">ID</button><button id="lg-en">EN</button></div>
-   <div class="seg" role="group" aria-label="Mata uang"><button id="cu-idr">Rp</button><button id="cu-usd">$</button></div>
-   <button class="btn" id="new" type="button">Invoice baru</button>
-   <button class="btn" id="tosheet" type="button">Simpan ke Sheet</button>
-   <button class="btn pri" id="print" type="button">Cetak / simpan PDF</button>
-  </div>
-  <div class="wrap">
-   <form id="f" class="no-print" autocomplete="off">
-    <p class="hint" id="istat"></p>
-    <fieldset>
-     <legend>Dokumen</legend>
-     <label>Jenis
-      <select id="type">
-       <option value="quote">Penawaran harga</option>
-       <option value="dp">Invoice DP 50%</option>
-       <option value="final">Invoice pelunasan 50%</option>
-       <option value="full">Invoice lunas 100%</option>
-      </select></label>
-     <div class="g2">
-      <label>Nomor<input id="no"></label>
-      <label>Tanggal<input id="date" type="date"></label>
-     </div>
-     <label>Jatuh tempo<input id="due" type="date"></label>
-    </fieldset>
-    <fieldset>
-     <legend>Klien</legend>
-     <label>Nama<input id="cname"></label>
-     <label>Instansi / akun<input id="corg"></label>
-     <label>Kontak<input id="ccontact"></label>
-    </fieldset>
-    <fieldset>
-     <legend>Pesanan</legend>
-     <div id="items" style="display:grid;gap:12px"></div>
-     <button class="addi" id="addItem" type="button">+ Tambah item</button>
-     <p class="hint">Diskon otomatis: 4+ video −10% (Basic, Standard, Premium). Paket Akademik: 6+ video −15%, 12+ video −20%.</p>
-     <label>Diskon tambahan (%)<input id="disc" type="number" min="0" max="100" step="1" inputmode="decimal"></label>
-    </fieldset>
-    <fieldset>
-     <legend>Penjual (tersimpan di perangkat ini)</legend>
-     <div class="g2">
-      <label>Nama<input id="sname"></label>
-      <label>Instagram<input id="sig"></label>
-     </div>
-     <label>Info pembayaran<textarea id="pay" placeholder="Nama bank, nomor rekening, atas nama&#10;PayPal / Wise untuk klien luar negeri"></textarea></label>
-     <label>Penanda tangan<input id="sign" placeholder="Nama di bawah tanda tangan"></label>
-    </fieldset>
-    <fieldset>
-     <legend>Catatan di invoice</legend>
-     <textarea id="note" placeholder="Kosongkan untuk memakai ketentuan standar"></textarea>
-    </fieldset>
-   </form>
-   <section id="paper" aria-label="Pratinjau invoice"></section>
-  </div>
- </section>
 </div>
 
 
@@ -474,12 +317,11 @@ render(L);
 const API="https://script.google.com/macros/s/AKfycbwxHB2ceo1nG7P9ODHFHAn7pPsDXJHw9XtAZflD4l_NlWUHgh_E65s5SBrGl9VymvZ7/exec";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function api(d){if(!API)throw new Error("noapi");let r;try{r=await fetch(API,{method:"POST",body:JSON.stringify(d)})}catch(_){throw new Error("network")}const t=await r.text();try{return JSON.parse(t)}catch(_){throw new Error("notjson")}}
-const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(_){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(_){}}};
+async function send(d){await fetch(API,{method:"POST",mode:"no-cors",body:JSON.stringify(d)})}
 
 /* ---------- public order form ---------- */
-const OM={id:{need:"Nama dan kontak wajib diisi.",sending:"Mengirim…",ok:id=>`Terima kasih, pesanan sudah masuk (${id}). Saya akan segera menghubungi lewat kontak yang ditulis.`,fail:"Pesanan belum terkirim. Silakan coba lagi, atau kirim DM ke Instagram @elamentari.",off:"Formulir belum aktif. Untuk sementara, kirim DM ke Instagram @elamentari."},
- en:{need:"Name and contact are required.",sending:"Sending…",ok:id=>`Thank you, your order is in (${id}). I will contact you soon at the contact you gave.`,fail:"The order was not sent. Please try again, or send a DM on Instagram to @elamentari.",off:"The form is not active yet. For now, please send a DM on Instagram to @elamentari."}};
+const OM={id:{need:"Nama dan kontak wajib diisi.",sending:"Mengirim…",ok:"Terima kasih, pesanan sudah terkirim. Saya akan segera menghubungi lewat kontak yang ditulis.",fail:"Pesanan belum terkirim. Silakan coba lagi, atau kirim DM ke Instagram @elamentari.",off:"Formulir belum aktif. Untuk sementara, kirim DM ke Instagram @elamentari."},
+ en:{need:"Name and contact are required.",sending:"Sending…",ok:"Thank you, your order has been sent. I will contact you soon at the contact you gave.",fail:"The order was not sent. Please try again, or send a DM on Instagram to @elamentari.",off:"The form is not active yet. For now, please send a DM on Instagram to @elamentari."}};
 $("oform").addEventListener("submit",async e=>{
  e.preventDefault();const L=document.documentElement.lang==="en"?"en":"id",m=OM[L],msg=$("o_msg");
  const d={action:"order",name:$("o_name").value.trim(),org:$("o_org").value.trim(),contact:$("o_contact").value.trim(),pkg:$("o_pkg").value,qty:$("o_qty").value,topic:$("o_topic").value.trim(),deadline:$("o_dl").value,lang:L,website:$("o_web").value};
@@ -487,180 +329,11 @@ $("oform").addEventListener("submit",async e=>{
  if(!d.name||!d.contact){msg.className="err";msg.textContent=m.need;return}
  if(!API){msg.className="err";msg.textContent=m.off;return}
  $("o_send").disabled=true;msg.textContent=m.sending;
- try{const r=await api(d);if(!r.ok)throw new Error(r.err||"fail");msg.className="ok";msg.textContent=m.ok(r.id||"");$("oform").reset();$("o_qty").value=1;$("o_pkg").value="standard"}
- catch(err){msg.className="err";msg.textContent=m.fail+" ("+err.message+")"}
+ try{await send(d);msg.className="ok";msg.textContent=m.ok;$("oform").reset();$("o_qty").value=1;$("o_pkg").value="standard"}
+ catch(_){msg.className="err";msg.textContent=m.fail}
  $("o_send").disabled=false;
 });
 
-/* ---------- login & routing ---------- */
-const dlg=$("login");
-function route(){
- const want=location.hash==="#admin",in_=!!ss.get("adm");
- $("admin").hidden=!(want&&in_);$("site").hidden=want&&in_;
- if(want&&in_){loadOrders();window.scrollTo(0,0)}
- else if(want&&!dlg.open){$("l_err").textContent="";$("l_pw").value="";try{dlg.showModal()}catch(_){dlg.setAttribute("open","")}setTimeout(()=>$("l_pw").focus(),50)}
-}
-const leave=()=>{history.replaceState(null,"",location.pathname);route()};
-$("l_cancel").addEventListener("click",()=>{dlg.close();leave()});
-dlg.addEventListener("cancel",()=>setTimeout(leave,0));
-$("lform").addEventListener("submit",async e=>{
- e.preventDefault();const key=$("l_pw").value;if(!key)return;
- $("l_go").disabled=true;$("l_err").textContent="Memeriksa…";
- try{const r=await api({action:"login",key});if(!r.ok)throw new Error(r.err||"auth");ss.set("adm",key);dlg.close();route()}
- catch(err){$("l_err").textContent=err.message==="noapi"?"Google Sheet belum terhubung. Ikuti SETUP-SHEET.md di repo.":err.message==="auth"?"Kata sandi salah.":"Tidak bisa terhubung ("+err.message+"). Coba lagi."}
- $("l_go").disabled=false;
-});
-$("logout").addEventListener("click",()=>{ss.set("adm",null);leave()});
-window.addEventListener("hashchange",route);
-
-/* ---------- tabs ---------- */
-const tab=t=>{$("v-o").hidden=t!=="o";$("v-i").hidden=t!=="i";$("tab-o").setAttribute("aria-pressed",t==="o");$("tab-i").setAttribute("aria-pressed",t==="i")};
-$("tab-o").addEventListener("click",()=>tab("o"));$("tab-i").addEventListener("click",()=>tab("i"));
-
-/* ---------- invoice ---------- */
-const PK={
- basic:{n:{id:"Basic",en:"Basic"},d:{id:"Reel 15–30 detik, 1 klip, 1× revisi",en:"15–30 s Reel, 1 clip, 1 revision"},idr:250000,usd:35},
- standard:{n:{id:"Standard",en:"Standard"},d:{id:"Reel 30–60 detik, multi-scene, riset & caption, 2× revisi",en:"30–60 s Reel, multi-scene, research & caption, 2 revisions"},idr:450000,usd:65},
- premium:{n:{id:"Premium 3D",en:"Premium 3D"},d:{id:"Animasi 3D custom / versi YouTube, 9:16 + 16:9, 2× revisi",en:"Custom 3D / YouTube cut, 9:16 + 16:9, 2 revisions"},idr:900000,usd:120},
- akademik:{n:{id:"Paket Akademik",en:"Academic package"},d:{id:"Video 1–3 menit, 16:9 + 9:16, referensi, label dwibahasa, 3× revisi",en:"1–3 min video, 16:9 + 9:16, references, bilingual labels, 3 revisions"},idr:600000,usd:90}
-};
-const AD={rev:{idr:50000,usd:8},wide:{idr:100000,usd:15},rush:.4,ads:.5};
-const T={
- id:{quote:"Penawaran",dp:"Invoice",final:"Invoice",full:"Invoice",sub:{quote:"Penawaran harga",dp:"Tagihan DP 50%",final:"Tagihan pelunasan",full:"Tagihan lunas"},no:"Nomor",date:"Tanggal",due:"Jatuh tempo",valid:"Berlaku sampai",to:"Kepada",from:"Dari",item:"Item",qty:"Jml",unit:"Harga / video",amt:"Jumlah",rush:"Kilat < 48 jam +40%",ads:"Hak pakai iklan +50%",rev:n=>`${n}× revisi tambahan`,wide:"Versi 16:9",bundle:(p,r)=>`Diskon ${p} (−${r}%)`,b4:"paket 4+ video",b6:"paket semester",b12:"seri 12 video",extra:r=>`Diskon tambahan (−${r}%)`,subt:"Subtotal",disc:"Total diskon",total:"Total",dpPay:"DP 50%",rest:"Pelunasan 50%",dpRecv:"DP diterima",pay:{quote:"Estimasi total",dp:"Dibayar sekarang (DP 50%)",final:"Sisa yang harus dibayar",full:"Jumlah yang harus dibayar"},payTo:"Pembayaran",notes:"Ketentuan",regards:"Hormat saya",
-  note:"DP 50% dibayar sebelum produksi dimulai. Pelunasan dibayar sebelum file final dikirim.\nBiaya transfer ditanggung pemesan.\nDP tidak dikembalikan setelah naskah disetujui.\nHak pakai video berpindah ke pemesan setelah lunas."},
- en:{quote:"Quotation",dp:"Invoice",final:"Invoice",full:"Invoice",sub:{quote:"Price quotation",dp:"50% deposit",final:"Final payment",full:"Payment in full"},no:"Number",date:"Date",due:"Due date",valid:"Valid until",to:"Bill to",from:"From",item:"Item",qty:"Qty",unit:"Price / video",amt:"Amount",rush:"Rush < 48 h +40%",ads:"Paid-ads rights +50%",rev:n=>`${n} extra revision${n>1?"s":""}`,wide:"16:9 version",bundle:(p,r)=>`${p} discount (−${r}%)`,b4:"4+ video bundle",b6:"Semester pack",b12:"12-video series",extra:r=>`Additional discount (−${r}%)`,subt:"Subtotal",disc:"Total discount",total:"Total",dpPay:"50% deposit",rest:"50% final payment",dpRecv:"Deposit received",pay:{quote:"Estimated total",dp:"Due now (50% deposit)",final:"Balance due",full:"Amount due"},payTo:"Payment details",notes:"Terms",regards:"Sincerely",
-  note:"A 50% deposit is paid before production starts. The balance is paid before the final files are delivered.\nTransfer fees are paid by the client.\nThe deposit is non-refundable once the script is approved.\nUsage rights pass to the client after full payment."}
-};
-const pad=n=>String(n).padStart(2,"0");
-const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const addDays=(s,n)=>{const[y,m,d]=s.split("-").map(Number);return iso(new Date(y,m-1,d+n))};
-const newItem=(pkg="standard",qty=1)=>({pkg,qty,price:null,rush:false,ads:false,rev:0,wide:false});
-const fresh=()=>{const t=iso(new Date());return{type:"dp",no:`INV-${t.replace(/-/g,"")}-01`,date:t,due:addDays(t,7),cname:"",corg:"",ccontact:"",items:[newItem()],disc:0,note:"",orderId:""}};
-let S,P,lang="id",cur="idr";
-try{S=JSON.parse(localStorage.getItem("inv-doc"))}catch(_){}
-try{P=JSON.parse(localStorage.getItem("inv-seller"))}catch(_){}
-try{lang=localStorage.getItem("inv-lang")||"id";cur=localStorage.getItem("inv-cur")||"idr"}catch(_){}
-S=S&&S.items?S:fresh();
-P=P||{sname:"ELA MENTARI",sig:"@elamentari",pay:"",sign:""};
-const save=()=>{try{localStorage.setItem("inv-doc",JSON.stringify(S));localStorage.setItem("inv-seller",JSON.stringify(P));localStorage.setItem("inv-lang",lang);localStorage.setItem("inv-cur",cur)}catch(_){}};
-const money=v=>cur==="idr"?"Rp"+Math.round(v).toLocaleString("id-ID"):"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const fdate=s=>{if(!s)return"—";const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
-const unitOf=it=>it.price!=null&&it.price!==""?Number(it.price)||0:PK[it.pkg][cur];
-function bundle(it){const q=Number(it.qty)||0,t=T[lang];if(it.pkg==="akademik"){if(q>=12)return[20,t.b12];if(q>=6)return[15,t.b6];return[0]}return q>=4?[10,t.b4]:[0]}
-const extras=it=>{const t=T[lang];return[it.rush&&t.rush,it.ads&&t.ads,Number(it.rev)>0&&t.rev(Number(it.rev)),it.wide&&t.wide].filter(Boolean).join(" · ")};
-function calc(){
- const rows=[],discs=[];let sub=0;
- for(const it of S.items){
-  const q=Math.max(0,Number(it.qty)||0),u=unitOf(it),pct=(it.rush?AD.rush:0)+(it.ads?AD.ads:0),rev=Math.max(0,Number(it.rev)||0);
-  const eff=u*(1+pct)+rev*AD.rev[cur]+(it.wide?AD.wide[cur]:0),amt=eff*q;sub+=amt;
-  rows.push({it,q,eff,amt});
-  const[r,name]=bundle(it);if(r)discs.push({label:T[lang].bundle(name,r)+" · "+PK[it.pkg].n[lang],v:u*q*r/100});
- }
- const after=sub-discs.reduce((a,d)=>a+d.v,0),xr=Math.min(100,Math.max(0,Number(S.disc)||0));
- if(xr)discs.push({label:T[lang].extra(xr),v:after*xr/100});
- const dsum=discs.reduce((a,d)=>a+d.v,0),total=Math.max(0,sub-dsum);
- const r2=v=>cur==="idr"?Math.round(v):Math.round(v*100)/100;
- const dp=r2(total/2);return{rows,discs,sub:r2(sub),dsum:r2(dsum),total:r2(total),dp,rest:r2(total)-dp};
-}
-function itemsUI(){
- $("items").innerHTML=S.items.map((it,i)=>`<div class="item">
-  <div class="ihead"><span>Item ${i+1}</span>${S.items.length>1?`<button type="button" class="rm" data-rm="${i}">Hapus</button>`:""}</div>
-  <label>Paket<select data-i="${i}" data-f="pkg">${Object.keys(PK).map(k=>`<option value="${k}"${k===it.pkg?" selected":""}>${PK[k].n.id} · ${money(PK[k][cur])}</option>`).join("")}</select></label>
-  <div class="g2">
-   <label>Jumlah video<input type="number" min="1" step="1" inputmode="numeric" data-i="${i}" data-f="qty" value="${esc(it.qty)}"></label>
-   <label>Harga / video<input type="number" min="0" step="any" inputmode="decimal" data-i="${i}" data-f="price" value="${it.price==null?"":esc(it.price)}" placeholder="${PK[it.pkg][cur]}"></label>
-  </div>
-  <div class="chk">
-   <label><input type="checkbox" data-i="${i}" data-f="rush"${it.rush?" checked":""}>Kilat +40%</label>
-   <label><input type="checkbox" data-i="${i}" data-f="ads"${it.ads?" checked":""}>Hak iklan +50%</label>
-   <label><input type="checkbox" data-i="${i}" data-f="wide"${it.wide?" checked":""}>Versi 16:9 +${money(AD.wide[cur])}</label>
-  </div>
-  <label>Revisi tambahan per video (${money(AD.rev[cur])} / revisi)<input type="number" min="0" step="1" inputmode="numeric" data-i="${i}" data-f="rev" value="${esc(it.rev)}"></label>
- </div>`).join("");
-}
-function paper(){
- const t=T[lang],c=calc(),ty=S.type;
- const due={quote:c.total,dp:c.dp,final:c.rest,full:c.total}[ty];
- const client=[S.cname,S.corg,S.ccontact].filter(Boolean).map(esc).join("\n")||"—";
- const seller=[P.sname,P.sig].filter(Boolean).map(esc).join("\n");
- $("paper").innerHTML=`
- <div class="pill"><b>${esc(P.sname||"ELA MENTARI")}</b><span>earth</span><span>science</span></div>
- <div class="top">
-  <div class="doc"><h2>${t[ty]}</h2><p>${t.sub[ty]}</p></div>
-  <div class="pm"><p>${t.no} <b>${esc(S.no)}</b></p><p>${t.date} <b>${fdate(S.date)}</b></p><p>${ty==="quote"?t.valid:t.due} <b>${fdate(S.due)}</b></p></div>
- </div>
- <div class="parties"><div><h3>${t.to}</h3><p>${client}</p></div><div><h3>${t.from}</h3><p>${seller}</p></div></div>
- <div class="tw"><table>
-  <thead><tr><th>${t.item}</th><th class="r">${t.qty}</th><th class="r">${t.unit}</th><th class="r">${t.amt}</th></tr></thead>
-  <tbody>${c.rows.map(r=>`<tr><td><b>${esc(PK[r.it.pkg].n[lang])}</b><small>${esc(PK[r.it.pkg].d[lang])}</small>${extras(r.it)?`<small>+ ${esc(extras(r.it))}</small>`:""}</td><td class="r">${r.q}</td><td class="r">${money(r.eff)}</td><td class="r">${money(r.amt)}</td></tr>`).join("")}
-  ${c.discs.map(d=>`<tr class="disc"><td colspan="3">${esc(d.label)}</td><td class="r">−${money(d.v)}</td></tr>`).join("")}</tbody>
- </table></div>
- <div class="tot">
-  <div><span>${t.subt}</span><span>${money(c.sub)}</span></div>
-  ${c.dsum?`<div><span>${t.disc}</span><span>−${money(c.dsum)}</span></div>`:""}
-  <div><b>${t.total}</b><b>${money(c.total)}</b></div>
-  ${ty==="quote"?`<div><span>${t.dpPay}</span><span>${money(c.dp)}</span></div><div><span>${t.rest}</span><span>${money(c.rest)}</span></div>`:""}
-  ${ty==="final"?`<div><span>${t.dpRecv}</span><span>−${money(c.dp)}</span></div>`:""}
-  <div class="big"><span>${t.pay[ty]}</span><span>${money(due)}</span></div>
- </div>
- <div class="foot">
-  <div>${P.pay?`<h3>${t.payTo}</h3><p>${esc(P.pay)}</p><br>`:""}<h3>${t.notes}</h3><p>${esc(S.note||t.note)}</p></div>
-  <div class="sign"><p>${t.regards},</p><div class="ln">${esc(P.sign||P.sname||"")}</div></div>
- </div>`;
-}
-const F=["type","no","date","due","cname","corg","ccontact","disc","note"],PF=["sname","sig","pay","sign"];
-function fill(){F.forEach(k=>$(k).value=S[k]??"");PF.forEach(k=>$(k).value=P[k]??"");
- $("lg-id").setAttribute("aria-pressed",lang==="id");$("lg-en").setAttribute("aria-pressed",lang==="en");
- $("cu-idr").setAttribute("aria-pressed",cur==="idr");$("cu-usd").setAttribute("aria-pressed",cur==="usd");
- $("istat").textContent=S.orderId?`Terhubung ke pesanan ${S.orderId}`:"";itemsUI();paper()}
-F.forEach(k=>$(k).addEventListener("input",()=>{S[k]=$(k).value;paper();save()}));
-PF.forEach(k=>$(k).addEventListener("input",()=>{P[k]=$(k).value;paper();save()}));
-$("items").addEventListener("input",e=>{const el=e.target,i=el.dataset.i,f=el.dataset.f;if(i==null)return;const it=S.items[i];
- if(el.type==="checkbox")it[f]=el.checked;else if(f==="price")it.price=el.value===""?null:el.value;else it[f]=el.value;
- if(f==="pkg"){it.price=null;itemsUI()}paper();save()});
-$("items").addEventListener("click",e=>{const i=e.target.dataset.rm;if(i==null)return;S.items.splice(Number(i),1);itemsUI();paper();save()});
-$("addItem").addEventListener("click",()=>{S.items.push(newItem());itemsUI();paper();save()});
-const setLang=l=>{lang=l;fill();save()},setCur=c=>{if(c===cur)return;cur=c;S.items.forEach(it=>it.price=null);fill();save()};
-$("lg-id").addEventListener("click",()=>setLang("id"));$("lg-en").addEventListener("click",()=>setLang("en"));
-$("cu-idr").addEventListener("click",()=>setCur("idr"));$("cu-usd").addEventListener("click",()=>setCur("usd"));
-$("new").addEventListener("click",()=>{S=fresh();fill();save()});
-$("print").addEventListener("click",()=>{const old=document.title;document.title=[S.no,S.cname].filter(Boolean).join(" - ")||"invoice";try{window.print()}catch(_){}setTimeout(()=>document.title=old,1000)});
-$("tosheet").addEventListener("click",async()=>{
- const c=calc(),b=$("tosheet");b.disabled=true;$("istat").textContent="Menyimpan ke Google Sheet…";
- const items=c.rows.map(r=>`${r.q}× ${PK[r.it.pkg].n.id}${extras(r.it)?" ("+extras(r.it)+")":""}`).join("; ");
- try{const r=await api({action:"invoice",key:ss.get("adm"),no:S.no,type:S.type,date:S.date,due:S.due,cname:S.cname,corg:S.corg,ccontact:S.ccontact,items,cur:cur.toUpperCase(),sub:c.sub,disc:c.dsum,total:c.total,billed:{quote:c.total,dp:c.dp,final:c.rest,full:c.total}[S.type],orderId:S.orderId});
-  if(!r.ok)throw new Error(r.err);$("istat").textContent=`Tersimpan di Sheet (${r.updated?"diperbarui":"baris baru"}).`}
- catch(err){$("istat").textContent=err.message==="auth"?"Sesi berakhir, silakan masuk lagi.":"Gagal menyimpan ke Sheet. Coba lagi."}
- b.disabled=false;
-});
-
-/* ---------- incoming orders ---------- */
-let orders=[];
-const PKN={basic:"Basic",standard:"Standard",premium:"Premium 3D",akademik:"Paket Akademik",unsure:"Belum yakin"};
-const fd=v=>{const d=new Date(v);return isNaN(d)?esc(v):d.toLocaleString("id-ID",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})};
-async function loadOrders(){
- $("ostat").textContent="Memuat pesanan dari Google Sheet…";
- try{const r=await api({action:"orders",key:ss.get("adm")});if(!r.ok)throw new Error(r.err);orders=r.rows||[];
-  $("ostat").textContent=orders.length?`${orders.length} pesanan terbaru. Data lengkap ada di Google Sheet.`:"Belum ada pesanan masuk.";
-  $("olist").innerHTML=orders.map((o,i)=>`<div class="ocard">
-   <span class="st${o.status&&o.status!=="Baru"?" done":""}">${esc(o.status||"Baru")}</span>
-   <h3>${esc(o.name)}</h3>
-   ${o.org?`<p>${esc(o.org)}</p>`:""}<p>${esc(o.contact)}</p>
-   <p><b>${esc(PKN[o.pkg]||o.pkg)}</b> · ${esc(o.qty)} video${o.deadline?` · tenggat ${esc(o.deadline)}`:""}</p>
-   ${o.topic?`<p class="hint" style="font-size:14px">${esc(o.topic)}</p>`:""}
-   <p class="hint">${esc(o.id)} · ${fd(o.time)}</p>
-   <button class="btn2" type="button" data-o="${i}">Buat invoice</button></div>`).join("");
- }catch(err){if(err.message==="auth"){ss.set("adm",null);route();return}$("ostat").textContent="Gagal memuat pesanan. Coba muat ulang."}
-}
-$("reload").addEventListener("click",loadOrders);
-$("olist").addEventListener("click",e=>{const i=e.target.dataset.o;if(i==null)return;const o=orders[i];
- S=fresh();S.cname=o.name||"";S.corg=o.org||"";S.ccontact=o.contact||"";S.orderId=o.id||"";
- S.items=[newItem(PK[o.pkg]?o.pkg:"standard",Number(o.qty)||1)];S.type="quote";S.due=addDays(S.date,14);
- S.no=o.id?`INV-${String(o.id).replace(/^ORD-/,"")}`:`INV-${S.date.replace(/-/g,"")}-01`;
- if(o.lang==="en"){lang="en";cur="usd"}else{lang="id";cur="idr"}
- fill();save();tab("i");window.scrollTo(0,0)});
-
-fill();route();
 }
 </script>
 
